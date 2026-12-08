@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- Deep Osmo Carbon Background -->
+    <linearGradient id="carbonBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121214" />
+      <stop offset="50%" stop-color="#0e0e0e" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+
+    <!-- Subtle Architectural Grid Pattern -->
+    <pattern id="archGrid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.035" />
+      <circle cx="0" cy="0" r="1" fill="#ffffff" fill-opacity="0.1" />
+    </pattern>
+
+    <!-- Center Soft Radial Glow (Subtle Monochrome Warmth) -->
+    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.01" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Base Surfaces -->
+  <rect width="800" height="500" fill="url(#carbonBg)" />
+  <rect width="800" height="500" fill="url(#archGrid)" />
+  <rect width="800" height="500" fill="url(#ambientGlow)" />
+
+  <!-- Outer Technical Bezel & Hairline Border -->
+  <rect x="20" y="20" width="760" height="460" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+  <rect x="28" y="28" width="744" height="444" rx="6" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-dasharray="2 4" stroke-width="1" />
+
+  <!-- Architectural Concentric Radar Hairlines (Osmo Supply Compass Style) -->
+  <g stroke="#ffffff" stroke-opacity="0.045" fill="none" stroke-width="0.8">
+    <circle cx="400" cy="250" r="180" />
+    <circle cx="400" cy="250" r="130" stroke-dasharray="3 6" />
+    <circle cx="400" cy="250" r="80" />
+    <circle cx="400" cy="250" r="30" stroke-opacity="0.08" />
+    <!-- Diagonal and Axial Telemetry Crosshairs -->
+    <line x1="180" y1="250" x2="620" y2="250" stroke-opacity="0.06" stroke-dasharray="2 8" />
+    <line x1="400" y1="70" x2="400" y2="430" stroke-opacity="0.06" stroke-dasharray="2 8" />
+  </g>
+
+  <!-- Precision Corner Reticles -->
+  <g stroke="#ffffff" stroke-width="1" stroke-opacity="0.4">
+    <!-- Top-Left Cross -->
+    <line x1="12" y1="20" x2="28" y2="20" />
+    <line x1="20" y1="12" x2="20" y2="28" />
+    <!-- Top-Right Cross -->
+    <line x1="772" y1="20" x2="788" y2="20" />
+    <line x1="780" y1="12" x2="780" y2="28" />
+    <!-- Bottom-Left Cross -->
+    <line x1="12" y1="480" x2="28" y2="480" />
+    <line x1="20" y1="472" x2="20" y2="488" />
+    <!-- Bottom-Right Cross -->
+    <line x1="772" y1="480" x2="788" y2="480" />
+    <line x1="780" y1="472" x2="780" y2="488" />
+  </g>
+
+  <!-- Technical Telemetry Micro-Labels -->
+  <text x="36" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#71717a" letter-spacing="1.5">WUI // SPECIMEN ARCHIVE</text>
+  <text x="764" y="44" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#71717a" letter-spacing="1.5">SCALE 1:1 • 60FPS</text>
+  <text x="36" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#52525b" letter-spacing="1.5">ENGINE PARITY // THREE.JS + GSAP</text>
+  <text x="764" y="466" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#52525b" letter-spacing="1.5">SYS // LIVE DOM CAPTURE</text>
+
+  <!-- Center WUI Brand Iconography & Monogram -->
+  <g transform="translate(400, 230)">
+    <!-- Central Reticle Pill -->
+    <rect x="-80" y="-80" width="160" height="160" rx="80" fill="#141416" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" />
+    <circle cx="0" cy="0" r="68" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-dasharray="4 6" />
+
+    <!-- Terracotta Accent Dot -->
+    <circle cx="48" cy="-38" r="3.5" fill="#C84B31" />
+    <circle cx="48" cy="-38" r="7" fill="none" stroke="#C84B31" stroke-opacity="0.4" stroke-width="0.8" />
+
+    <!-- WUI Monogram Typography -->
+    <text x="0" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" fill="#f4f4f5" letter-spacing="-1.5">WUI</text>
+  </g>
+
+  <!-- Center Card Description -->
+  <text x="400" y="325" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#a1a1aa" letter-spacing="2">
+    [ SPECIMEN BLUEPRINT ]
+  </text>
+  <text x="400" y="348" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#52525b" letter-spacing="1">
+    STAGE 1: 1:1 TWIN  •  STAGE 2: NICHE RE-SKIN
+  </text>
+</svg>

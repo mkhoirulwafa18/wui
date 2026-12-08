@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug in a WUI component, animation, or registry install.
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Affected Vault Item or Route
+      placeholder: e.g. hero-koi-sanctuary, @wui/setup, /vault/installation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including any console errors or hydration warnings.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `npx shadcn@latest add @wui/...`
+        2. Render component on ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: e.g. Next.js 16.4, React 19, Tailwind v4, Chrome 130, Windows/macOS

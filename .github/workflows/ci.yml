@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript typecheck
+        run: bun x tsc --noEmit
+
+      - name: Verify registry.json manifest
+        run: |
+          bun run registry:manifest
+          git diff --exit-code registry.json || (echo "registry.json is out of date. Run 'bun run registry:manifest' and commit." && exit 1)

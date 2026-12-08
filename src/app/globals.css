@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-clash: 'Clash Display', var(--font-geist-sans), sans-serif;
+  --font-satoshi: 'Satoshi', var(--font-geist-sans), sans-serif;
+  --font-cabinet: 'Cabinet Grotesk', var(--font-geist-sans), sans-serif;
+  --font-general: 'General Sans', var(--font-geist-sans), sans-serif;
+  --font-display-sans: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --font-serif: var(--font-instrument-serif), var(--font-cormorant), serif;
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-cormorant);
+  --font-editorial: var(--font-cinzel);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root,
+[data-wui-theme="obsidian"],
+[data-wui-theme="original"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #121215;
+  --card-foreground: #fafafa;
+  --popover: #121215;
+  --popover-foreground: #fafafa;
+  --primary: #ffffff;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #d4d4d8;
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+[data-wui-theme="alabaster"],
+.light {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #09090b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #64748b;
+  --accent: #f4f4f5;
+  --accent-foreground: #09090b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #18181b;
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+[data-wui-theme="cream"] {
+  --background: #f7f4ef;
+  --foreground: #1c1917;
+  --card: #ede8df;
+  --card-foreground: #1c1917;
+  --popover: #ede8df;
+  --popover-foreground: #1c1917;
+  --primary: #9a3412;
+  --primary-foreground: #fafaf9;
+  --secondary: #e2dad0;
+  --secondary-foreground: #292524;
+  --muted: #e5dfd5;
+  --muted-foreground: #78716c;
+  --accent: #ded6ca;
+  --accent-foreground: #1c1917;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d6cfc2;
+  --input: #d6cfc2;
+  --ring: #9a3412;
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+[data-wui-theme="stone"] {
+  --background: #1c1917;
+  --foreground: #f5f5f4;
+  --card: #292524;
+  --card-foreground: #f5f5f4;
+  --popover: #292524;
+  --popover-foreground: #f5f5f4;
+  --primary: #f5f5f4;
+  --primary-foreground: #1c1917;
+  --secondary: #332f2c;
+  --secondary-foreground: #f5f5f4;
+  --muted: #24201e;
+  --muted-foreground: #a8a29e;
+  --accent: #332f2c;
+  --accent-foreground: #f5f5f4;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #44403c;
+  --input: #44403c;
+  --ring: #a8a29e;
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+[data-wui-theme="cobalt"] {
+  --background: #071324;
+  --foreground: #f0f6fc;
+  --card: #0d213f;
+  --card-foreground: #f0f6fc;
+  --popover: #0d213f;
+  --popover-foreground: #f0f6fc;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #132f57;
+  --secondary-foreground: #e0edfd;
+  --muted: #0b1a30;
+  --muted-foreground: #7fa1c9;
+  --accent: #16396b;
+  --accent-foreground: #f0f6fc;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1d467e;
+  --input: #1d467e;
+  --ring: #3b82f6;
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  pre.shiki {
+    background-color: transparent !important;
+    font-family: var(--font-mono, monospace);
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  pre.shiki code {
+    display: block;
+    width: fit-content;
+    min-width: 100%;
+  }
+}
+
+.font-clash {
+  font-family: 'Clash Display', var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-satoshi {
+  font-family: 'Satoshi', var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-cabinet {
+  font-family: 'Cabinet Grotesk', var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-general {
+  font-family: 'General Sans', var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-instrument-serif), var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), serif;
+}
+
+.font-display-sans {
+  font-family: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+}
+
+/* Emil Kowalski Tactile Easing Curve */
+.ease-out-expo {
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Lenis Smooth Scroll Compatibility */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

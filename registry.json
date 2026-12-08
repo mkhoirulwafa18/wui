@@ -1,0 +1,965 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "wui",
+  "homepage": "https://wui.dev",
+  "items": [
+    {
+      "name": "setup",
+      "type": "registry:item",
+      "title": "WUI Base Setup & Themes",
+      "description": "One-time WUI project foundation: 5 semantic palettes, display font tokens, Lenis + GSAP ScrollTrigger sync, and cn() utility.",
+      "dependencies": [
+        "lenis",
+        "gsap",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/shell/lenis-smooth-scroll.tsx",
+          "type": "registry:component",
+          "target": "components/wui/lenis-smooth-scroll.tsx"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-rollup",
+      "type": "registry:ui",
+      "title": "Roll-Up Button",
+      "description": "Atelier North dual-label vertical roll-up pill button with cubic-bezier translation and synchronized diagonal shoot-through arrow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/buttons/button-rollup.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button-rollup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-magnetic",
+      "type": "registry:ui",
+      "title": "Magnetic Button",
+      "description": "Spring-damped GSAP quickTo magnetic button wrapper with proximity gravitational attraction and internal label counter-parallax.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/buttons/button-magnetic.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button-magnetic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-pixel-mosaic",
+      "type": "registry:ui",
+      "title": "Pixel Mosaic",
+      "description": "High-density SVG/canvas pixel grid that lights up and disperses with localized mouse proximity decay, ideal for footers and interactive hero backdrops.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/cursor-animations/hover-pixel-mosaic.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-pixel-mosaic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-split-mask",
+      "type": "registry:ui",
+      "title": "Masked Text Reveal",
+      "description": "Awwwards-grade typography entrance that splits lines, words, or characters with zero-layout-shift overflow masks and staggered upward momentum.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/text-animations/text-split-mask.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-split-mask.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-copy-reveal",
+      "type": "registry:ui",
+      "title": "Line Copy Reveal",
+      "description": "Universal Awwwards-style text reveal component. Wraps headings, paragraphs, or compound layout blocks, splits them into overflow-clipped lines with automatic text-indent preservation, and triggers on scroll.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/text-animations/text-copy-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-copy-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "counter-ticker",
+      "type": "registry:ui",
+      "title": "Number Ticker",
+      "description": "Awwwards-grade numeric ticker primitive with physical spring overshoot digit rolling, SVG dynamic motion blur, compact metric notation, comma separators, and direct 60fps text updates.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/text-animations/counter-ticker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/counter-ticker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preloader-curtain",
+      "type": "registry:ui",
+      "title": "Curtain Preloader",
+      "description": "Osmo & Awwwards-style kinetic percentage preloader with vertical column curtain wipe, high-inertia easing, and complete unmount cleanup.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/loaders-intros/preloader-curtain.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/preloader-curtain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preloader-orbital",
+      "type": "registry:ui",
+      "title": "Orbital Preloader",
+      "description": "Max Milkin-inspired kinetic SVG concentric orbital typography preloader. 8 elastic breathing textPaths wrapped around rotating orbits with a centered numeric countdown.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/loaders-intros/preloader-orbital.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/preloader-orbital.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee-velocity",
+      "type": "registry:ui",
+      "title": "Velocity Marquee",
+      "description": "Continuous dual-track horizontal ribbon with ScrollTrigger scroll velocity coupling, inertia boost, and hover dampening.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/sliders-marquees/marquee-velocity.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-velocity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-flowing",
+      "type": "registry:ui",
+      "title": "Flowing Menu",
+      "description": "Interactive menu navigation with momentum-coupled continuous marquee unmasking, cursor velocity push, dynamic clip-path bands, and spring magnetic physics.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/navigations-menus/menu-flowing.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menu-flowing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-shutter-row",
+      "type": "registry:ui",
+      "title": "Directional Shutter",
+      "description": "Henri Heymans-inspired 3-deck vertical kinetic shutter row that tracks cursor entry vector and rolls content seamlessly up or down with zero layout shift.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/hover-interactions/hover-shutter-row.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-shutter-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-sticky-deck",
+      "type": "registry:ui",
+      "title": "Sticky Cards Deck",
+      "description": "Codegrid-inspired sticky pinning deck with progressive depth scaling (1 -> 0.75), alternating perspective tilt (±4.5°), and z-depth overlay dimming on scroll.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/scroll-animations/scroll-sticky-deck.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-sticky-deck.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-image-zoom",
+      "type": "registry:block",
+      "title": "Image Zoom CTA",
+      "description": "Awwwards-grade interactive image zoom CTA with dual-axis aperture parallax, magnetic cursor badge, and GSAP quickTo tracking.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/cta/cta-image-zoom.tsx",
+          "type": "registry:block",
+          "target": "components/sections/cta-image-zoom.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-liquid-pill",
+      "type": "registry:ui",
+      "title": "Liquid Dome Pill Button",
+      "description": "Editorial pill border button featuring an 800ms rising circular ink dome fill, dual-text vertical label roll, and modern GSAP bounce.out entrance.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/buttons/button-liquid-pill.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button-liquid-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-side-sheet",
+      "type": "registry:ui",
+      "title": "Editorial Right Pane Sheet",
+      "description": "Slide-over studio navigation drawer triggered by a clip-path 2-bar sweep button with GSAP expo.out staggered entry, accordion links, 4-up lookbook gallery, contact underlines, and social pills.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/navigations-menus/menu-side-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menu-side-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-product-editorial",
+      "type": "registry:ui",
+      "title": "Editorial Product Card",
+      "description": "Tactile luxury storefront card featuring subtle portrait zoom, right-rail quick actions (Add to Cart, Quick View, Wishlist) with directional tooltips, and a gliding Marcellus Shop Now CTA bar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/gallery-images/card-product-editorial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card-product-editorial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-curtain-reveal",
+      "type": "registry:ui",
+      "title": "Curtain Image Reveal",
+      "description": "Counter-translating GSAP curtain wipe where the overflow mask glides across while the inner photograph counter-slides and scales down in lockstep, paired with a full 2-column portfolio applied specimen.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/scroll-animations/image-curtain-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-curtain-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-pixel-reveal",
+      "type": "registry:ui",
+      "title": "WebGL Pixel Image Reveal",
+      "description": "Three.js GLSL stochastic pixel-grid image reveal driven by GSAP ScrollTrigger. Quantizes square mosaic blocks along a randomized frontier band before resolving into the full-resolution photograph.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react",
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/scroll-animations/image-pixel-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-pixel-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-split-tilt",
+      "type": "registry:ui",
+      "title": "Pinned Split-Tilt Frames",
+      "description": "Pinned GSAP ScrollTrigger scrub that parts two opposing-tilt flanking photographs outward to unveil centered Marcellus editorial typography, project CTA, and an iridescent gradient divider.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/scroll-animations/scroll-split-tilt.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-split-tilt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-sticky-grid-scroll",
+      "type": "registry:block",
+      "title": "Sticky Aperture Grid Scroll",
+      "description": "Editorial remake of Codrops' Sticky Grid Scroll engineered with GSAP ScrollTrigger. Twelve architectural monograph plates cascade across three opposing columns, zoom and part laterally/vertically into a sculptural aperture, and reveal playable display typography with 4 curated font voices, live headline inputs, accent treatments, and scroll choreography controls.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-sticky-grid-scroll.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-sticky-grid-scroll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-spatial-shoe-finder",
+      "type": "registry:block",
+      "title": "Spatial Footwear Dome 3D",
+      "description": "Codrops-grade 3D WebGL spherical dome footwear explorer showcasing 56 original studio sneakers across 4 silhouettes. Engineered with parabolic curvature flattening on zoom, HoloCard breathing & diagonal sheen GLSL shaders, Ashima Simplex topographic isoline background shader, Z-depth + Y-spread staggered collection transitions, live 2D dot-grid minimap, saved collection drawer, and a collapsible 29-parameter Studio Tuner HUD.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-spatial-shoe-finder.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-spatial-shoe-finder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-batik-cloth-carousel",
+      "type": "registry:block",
+      "title": "Batik Cloth Carousel 3D",
+      "description": "Awwwards/Codrops-grade diagonal 3D WebGL cloth gallery showcasing 6 archival Indonesian Batik Tulis textiles (Parang Rusak, Mega Mendung, Kawung, Sekar Jagad, Tujuh Rupa, Gentongan). Powered by real-time 19×25 XPBD Verlet cloth physics, warp-and-weft woven thread normal shaders, grazing silk sheen, pointer fabric brushing, and GSAP click-to-lift monograph inspection.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react",
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-batik-cloth-carousel.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-batik-cloth-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-koi-sanctuary",
+      "type": "registry:block",
+      "title": "Living Koi Sanctuary Hero",
+      "description": "Hybrid WebGL2 living koi pond fusing real-time 2D wave-equation water refraction, 10-node spine-chain Nishikigoi physics, floating lily pads, animated Cat Paw splash, and a 5-style GLSL shader switcher (Glass Water, ASCII Mosaic, Sumi-e Ink Wash, Editorial Bayer Dither, Blueprint) with radial ripple wipe transitions and sub-surface wordmark color-bleed.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/heroes/hero-koi-sanctuary.tsx",
+          "type": "registry:block",
+          "target": "components/sections/hero-koi-sanctuary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-puffy-wordmark-3d",
+      "type": "registry:block",
+      "title": "Puffy 3D Wordmark Hero",
+      "description": "Interactive soft-body 3D inflatable typography hero sculpted via procedural SDF dual-contouring and 6-substep polar-decomposition physics. Customize any 1–2 line wordmark live, swap Silicone/Foil/Corduroy/Jelly PBR finishes, tilt the shadowbox, and magnetically Snap Align letters back into formation.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/heroes/hero-puffy-wordmark-3d.tsx",
+          "type": "registry:block",
+          "target": "components/sections/hero-puffy-wordmark-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-vinyl-showcase",
+      "type": "registry:block",
+      "title": "Vinyl Disc Hero",
+      "description": "Awwwards SOTD-grade 3D cradle carousel featuring 10-disc symmetrical arc, two-pass depth isolation, archival vinyl preloader, and kinematic flanking parting.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "gsap",
+        "@gsap/react",
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/heroes/hero-vinyl-showcase.tsx",
+          "type": "registry:block",
+          "target": "components/sections/hero-vinyl-showcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-magnetic-cards",
+      "type": "registry:block",
+      "title": "Magnetic Team Cards",
+      "description": "Spring-damped magnetic team cards with 2D Hooke's Law cursor physics, cascading neighbor ripple wave momentum, and dynamic member spotlight.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/about/team-magnetic-cards.tsx",
+          "type": "registry:block",
+          "target": "components/sections/team-magnetic-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-editorial",
+      "type": "registry:block",
+      "title": "Editorial Pricing Table",
+      "description": "Swiss-inspired typography pricing matrix with interactive billing cadence toggle, featured tier callout, and feature matrix inspection.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/pricing/pricing-editorial.tsx",
+          "type": "registry:block",
+          "target": "components/sections/pricing-editorial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-editorial",
+      "type": "registry:block",
+      "title": "Editorial Testimonials",
+      "description": "Editorial testimonial showcase with large serif quote, architectural portrait frame, and animated client ticker ribbon.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/testimonials/testimonials-editorial.tsx",
+          "type": "registry:block",
+          "target": "components/sections/testimonials-editorial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-pixel-mosaic",
+      "type": "registry:block",
+      "title": "Pixel Mosaic Footer",
+      "description": "Awwwards-grade Codrops footer featuring kinetic Anton typography, interactive 150-cell pixel transition mosaic, and multi-tier rollover micro-interactions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/footers/footer-pixel-mosaic.tsx",
+          "type": "registry:block",
+          "target": "components/sections/footer-pixel-mosaic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-exclusion-zoom",
+      "type": "registry:block",
+      "title": "Exclusion Zoom List",
+      "description": "Awwwards-grade minimalist project list with full-bleed zoom aperture transitions, inverted exclusion hover fills, and analog noise grain.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/lists/list-exclusion-zoom.tsx",
+          "type": "registry:block",
+          "target": "components/sections/list-exclusion-zoom.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-awards-shutter",
+      "type": "registry:block",
+      "title": "Shutter Awards Directory",
+      "description": "Production Awwwards recognition archive inspired by Henri Heymans. Features 17 verified honors with GSAP direction-aware kinetic shutter rows and a synchronized corner media aperture.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/lists/list-awards-shutter.tsx",
+          "type": "registry:block",
+          "target": "components/sections/list-awards-shutter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navbar-sticky-expand",
+      "type": "registry:block",
+      "title": "Sticky Expanding Navbar",
+      "description": "Editorial navigation header that smoothly morphs from a centered contained layout into a full-width frosted sticky bar on scroll, paired with 3D perspective dropdowns and a GSAP right-pane sheet.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/headers/navbar-sticky-expand.tsx",
+          "type": "registry:block",
+          "target": "components/sections/navbar-sticky-expand.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-projects-parallax",
+      "type": "registry:block",
+      "title": "Parallax Projects Showcase",
+      "description": "Scroll-scrubbed giant display marquee with spinning starburst emblem, asymmetric 6-card GSAP ScrollTrigger parallax gallery, magnetic View Demo cursor, liquid pill CTA, and full-bleed parallax finale.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-projects-parallax.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-projects-parallax.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-awards-hover",
+      "type": "registry:block",
+      "title": "Awards & Recognitions List",
+      "description": "Split-character GSAP animated editorial heading paired with a live cross-fading preview photograph column and interactive award rows with sweeping bottom underlines.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/lists/section-awards-hover.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-awards-hover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-team-marquee",
+      "type": "registry:block",
+      "title": "Team Magnetic Marquee",
+      "description": "Scroll-coupled horizontal team portrait track with gsap.quickTo magnetic image parallax on hover, rising gradient curtain, staggered role & serif name reveal, and bio modal lightbox.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/about/section-team-marquee.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-team-marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-kinetic-agency",
+      "type": "registry:block",
+      "title": "Kinetic Agency Footer",
+      "description": "Dark velvet editorial agency footer featuring numbered 01-05 focus-dimming links with per-character vertical roll-up, an elastic squash-and-stretch GSAP headline wave, and animated underline contact columns.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/footers/footer-kinetic-agency.tsx",
+          "type": "registry:block",
+          "target": "components/sections/footer-kinetic-agency.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-brand-marquee-grid",
+      "type": "registry:block",
+      "title": "Brand Hover Marquee Grid",
+      "description": "Architectural 4x2 hairline-bordered partner logo matrix where hovering any tile fades the brand mark to unveil a continuous uppercase Marcellus domain marquee ribbon.",
+      "files": [
+        {
+          "path": "src/registry/sections/lists/section-brand-marquee-grid.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-brand-marquee-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-services-stack",
+      "type": "registry:block",
+      "title": "Pinned Services Stack",
+      "description": "Full-bleed 50/50 split dark editorial service panels pinned via GSAP ScrollTrigger matchMedia so each discipline stacks over the previous one, paired with a rotating scalloped-seal CTA button.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/about/section-services-stack.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-services-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-product-details",
+      "type": "registry:block",
+      "title": "Editorial Product Details",
+      "description": "Dual-mode luxury PDP combining 2-column sticky photo-grid (Details 1) and interactive 5-thumbnail tab showcase (Details 2), with colorway/size pickers, live quantity stepper, tabs, and optional chrome.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/shop/section-product-details.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-product-details.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-cart-wishlist",
+      "type": "registry:block",
+      "title": "Cart & Wishlist Ledger",
+      "description": "Unified editorial commerce table merging Shopping Cart and Saved Wishlist modes with live quantity steppers, coupon codes, shipping calculator, and 1-click Wishlist-to-Cart transfer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/shop/section-cart-wishlist.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-cart-wishlist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-checkout-editorial",
+      "type": "registry:block",
+      "title": "Editorial Checkout Flow",
+      "description": "Architectural 2-column checkout experience featuring collapsible login & coupon bars, clean billing inputs, sticky order summary with shipping calculator, and expandable payment method accordion.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/shop/section-checkout-editorial.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-checkout-editorial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-perspective-showcase",
+      "type": "registry:block",
+      "title": "3D Perspective Portfolio Reel",
+      "description": "Full-viewport 3D shallow-perspective scroll reel with concave curved lateral film edges, Marcellus display titles, and a scoped gsap.quickTo magnetic View Demo cursor.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-perspective-showcase.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-perspective-showcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-portfolio-backdrop-index",
+      "type": "registry:block",
+      "title": "Hover Backdrop Portfolio Index",
+      "description": "Full-screen condensed Big Shoulders Display project directory where hovering any title spotlights it to crisp ink while ghosting siblings and blooming its full-bleed background photograph.",
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-portfolio-backdrop-index.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-portfolio-backdrop-index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-portfolio-filter-grid",
+      "type": "registry:block",
+      "title": "Filterable Portfolio Grid",
+      "description": "Unified multi-column portfolio showcase supporting 2, 3, or 4 columns and contained vs full-width layouts via live parameters, with spring layout-reflow category filtering, magnetic View Demo cursor, and expanding-dot circle CTA.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-portfolio-filter-grid.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-portfolio-filter-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-editorial-catalog",
+      "type": "registry:block",
+      "title": "Editorial Shop Catalog",
+      "description": "Complete storefront catalog experience with optional navbar & footer chrome, live sidebar category/price/color filters, sorting, interactive Quick-View modal, Wishlist toggles, and slide-over Shopping Bag drawer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/templates/shop-editorial-catalog.tsx",
+          "type": "registry:block",
+          "target": "components/templates/shop-editorial-catalog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-creative-studio",
+      "type": "registry:block",
+      "title": "Creative Studio Template",
+      "description": "Complete multi-section creative studio portfolio combining Header Architectural, Three.js A24 Disc Hero, Bento Architectural grid, Testimonials Editorial, and Pixel Mosaic Footer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/templates/template-creative-studio.tsx",
+          "type": "registry:block",
+          "target": "components/templates/template-creative-studio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-sticky-cards",
+      "type": "registry:block",
+      "title": "Sticky Pinned Cards",
+      "description": "Full-bleed architectural showcase inspired by Codegrid Next.js Sticky Cards. Features full 100svh pinned cards that scale down, tilt in 3D perspective, and darken as subsequent cards slide over.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/about/section-sticky-cards.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-sticky-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-orbital-intro",
+      "type": "registry:block",
+      "title": "Orbital Intro Hero",
+      "description": "Award-winning full-screen cinematic intro hero inspired by Max Milkin. Features an 8-ring SVG orbital kinetic typography preloader with elastic breathing that collapses into a scaled architectural hero with masked word reveals.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/heroes/hero-orbital-intro.tsx",
+          "type": "registry:block",
+          "target": "components/sections/hero-orbital-intro.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-sticky-circled-index",
+      "type": "registry:block",
+      "title": "Sticky Circled Work Index",
+      "description": "Editorial 2-column sticky scroll-spy timeline paired with a vertical square gallery stream. Powered by GSAP ScrollTrigger (Lenis-synced) so as each group crosses viewport center, the active title shifts into full ink, draws a live hand-drawn SVG oval in its signature color, and reveals its period pill.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/lists/section-sticky-circled-index.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-sticky-circled-index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-wardrobe-rack-3d",
+      "type": "registry:block",
+      "title": "3D Cloth Wardrobe Rack",
+      "description": "Genuine Three.js WebGL interactive hanging garment rack with procedural 2.5D Chamfer distance-transform volumetric extrusion, 240Hz coupled cloth-lag spring physics, dynamic accordion rail spacing, custom GLSL twist/ripple shaders, 4x MSAA multi-pass compositing, and keyboard inspection lightbox.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-wardrobe-rack-3d.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-wardrobe-rack-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "3d-pets",
+      "type": "registry:block",
+      "title": "Atelier Tactile — 3D Soft-Body Sanctuary",
+      "description": "Originalized WUI Architectural Digital Studio interactive Three.js WebGL soft-body wool sanctuary featuring polar-decomposition shape-matching physics, 8 Kyoto-Nordic dyed procedural SDF creatures, 5-shell combed fuzz shaders, cable-knit tray, architectural pavilion window view, Web Audio synth, and dual-theme daylight/lamp atmospheres.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "src/registry/templates/3d-pets.tsx",
+          "type": "registry:block",
+          "target": "components/templates/3d-pets.tsx"
+        }
+      ]
+    }
+  ]
+}

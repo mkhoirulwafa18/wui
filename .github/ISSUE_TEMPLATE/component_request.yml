@@ -1,0 +1,29 @@
+name: Component or Feature Request
+description: Suggest a new motion primitive, WebGL shader, scroll section, or Vault improvement.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Component / Feature Idea
+      placeholder: e.g. Magnetic Dock Navigation, Fluid Glass Card
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Granularity Tier
+      options:
+        - Atomic Primitive
+        - Composed Section
+        - Full-Page Template
+        - Vault Tool / Docs
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Motion Mechanics & Reference
+      description: Describe the interaction, physics, or inspiration links.
+    validations:
+      required: true

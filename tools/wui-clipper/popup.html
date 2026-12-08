@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WUI REA Clipper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body {
+      width: 280px;
+      background: #09090b;
+      color: #fafafa;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #c084fc;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a855f7;
+      box-shadow: 0 0 8px #a855f7;
+    }
+    .server-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      color: #71717a;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #71717a;
+    }
+    .status-dot.online { background: #34d399; box-shadow: 0 0 6px #34d399; }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #9333ea, #06b6d4);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      margin-bottom: 8px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d4d4d8;
+    }
+    .btn-secondary:hover { background: #27272a; color: #fff; }
+
+    .shortcut {
+      font-size: 9px;
+      color: #71717a;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .kbd {
+      background: #27272a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #e4e4e7;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <span class="dot"></span>
+      <span>WUI REA CLIPPER</span>
+    </div>
+    <div class="server-status" id="serverStatus">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking...</span>
+    </div>
+  </div>
+
+  <button class="btn" id="activateBtn">⚡ Activate Clipper on Tab</button>
+  <button class="btn btn-secondary" id="openLabBtn">Open /rea-lab Receiver</button>
+
+  <p class="shortcut">Shortcut: Press <span class="kbd">Alt+S</span> on any site</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "WUI REA Clipper — 99.9% Section Extractor",
+  "version": "1.0.0",
+  "description": "Extract pixel-perfect, 99.9% faithful React + Tailwind section blocks, layout math, and animations directly from your live Brave/Chrome browser into WUI.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Launch WUI Section Clipper (Alt+S)"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["page-hook.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "toggle-clipper": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "MacCtrl+S"
+      },
+      "description": "Toggle WUI Section Clipper HUD on current page"
+    }
+  }
+}

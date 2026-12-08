@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "sliders-marquees",
+    "label": "Sliders & Marquees",
+    "icon": "Sliders",
+    "group": "layouts",
+    "description": "Velocity-coupled tickers, infinite marquees, and gesture carousels."
+  },
+  {
+    "slug": "scroll-animations",
+    "label": "Scroll & Parallax",
+    "icon": "Activity",
+    "group": "effects",
+    "description": "GSAP ScrollTrigger scrubs, pinned timelines, and Lenis inertia physics."
+  },
+  {
+    "slug": "utilities-scripts",
+    "label": "Utilities & Scripts",
+    "icon": "Terminal",
+    "group": "primitives",
+    "description": "Zero-dependency shaders, grain filters, math helpers, and canvas setups."
+  },
+  {
+    "slug": "buttons",
+    "label": "Buttons & Links",
+    "icon": "MousePointerClick",
+    "group": "primitives",
+    "description": "Tactile dual-rollups, magnetic spring tracking, and interactive pill triggers."
+  },
+  {
+    "slug": "gallery-images",
+    "label": "Gallery & Images",
+    "icon": "Image",
+    "group": "layouts",
+    "description": "Interactive image aperture galleries, drag carousels, and zoom grids."
+  },
+  {
+    "slug": "cursor-animations",
+    "label": "Cursor & Pointers",
+    "icon": "Crosshair",
+    "group": "effects",
+    "description": "Difference blend followers, interactive pixel trails, and cursor magnetic physics."
+  },
+  {
+    "slug": "navigations-menus",
+    "label": "Menus & Navigation",
+    "icon": "Compass",
+    "group": "layouts",
+    "description": "Architectural drawer panels, staggered menu links, and floating spring docks."
+  },
+  {
+    "slug": "page-transitions",
+    "label": "Page Transitions",
+    "icon": "Layers",
+    "group": "effects",
+    "description": "Fluid route morphs, spatial zoom transitions, and View Transition patterns."
+  },
+  {
+    "slug": "text-animations",
+    "label": "Text Animations",
+    "icon": "Type",
+    "group": "effects",
+    "description": "Kinetic typography, SplitText line reveals, and 3D character momentum."
+  },
+  {
+    "slug": "video-audio",
+    "label": "Video & Audio",
+    "icon": "Film",
+    "group": "effects",
+    "description": "Scrubbed video canvases, spatial audio nodes, and interactive playback rigs."
+  },
+  {
+    "slug": "sections-layouts",
+    "label": "Sections & Layouts",
+    "icon": "LayoutTemplate",
+    "group": "layouts",
+    "description": "Full-bleed composed hero, bento, footer, and showcase layouts."
+  },
+  {
+    "slug": "gimmicks",
+    "label": "Gimmicks",
+    "icon": "Sparkles",
+    "group": "primitives",
+    "description": "Playful interactive Easter eggs, physics toys, and delight micro-interactions."
+  },
+  {
+    "slug": "dropdowns-info",
+    "label": "Dropdowns & Information",
+    "icon": "ChevronDown",
+    "group": "primitives",
+    "description": "Fluid accordion drawers, morphing info cards, and tooltips."
+  },
+  {
+    "slug": "hover-interactions",
+    "label": "Hover Interactions",
+    "icon": "Eye",
+    "group": "effects",
+    "description": "Pixel mosaic hovers, magnetic distortion, and spatial depth tilts."
+  },
+  {
+    "slug": "loaders-intros",
+    "label": "Loaders & Intros",
+    "icon": "Clock",
+    "group": "effects",
+    "description": "Kinetic percentage counters, vertical column curtains, and cinematic reveals."
+  },
+  {
+    "slug": "visual-effects",
+    "label": "Visual Effects",
+    "icon": "Flame",
+    "group": "effects",
+    "description": "Analog 35mm film grain, noise distortion, chromatic aberration, and blur filters."
+  },
+  {
+    "slug": "filter-sorting",
+    "label": "Filter & Sorting",
+    "icon": "SlidersHorizontal",
+    "group": "primitives",
+    "description": "Dynamic filter pill bars, category selectors, and multi-tier toggles."
+  },
+  {
+    "slug": "forms",
+    "label": "Forms & Inputs",
+    "icon": "CheckCircle2",
+    "group": "primitives",
+    "description": "Architectural text inputs, floating label switches, and interactive search bars."
+  },
+  {
+    "slug": "lists",
+    "label": "Lists & Directories",
+    "icon": "ListOrdered",
+    "group": "primitives",
+    "description": "Tabular monospace directory rows, interactive data tables, and catalog lists."
+  },
+  {
+    "slug": "backgrounds",
+    "label": "Backgrounds",
+    "icon": "Crop",
+    "group": "primitives",
+    "description": "Procedural GLSL noise, grid patterns, radial beacons, and painterly horizons."
+  },
+  {
+    "slug": "3d-webgl",
+    "label": "3D & WebGL",
+    "icon": "Box",
+    "group": "effects",
+    "description": "Three.js studio rigs, PBR physical materials, GLSL shaders, and orbit cameras."
+  },
+  {
+    "slug": "overlays-popovers",
+    "label": "Overlays & Popovers",
+    "icon": "Maximize2",
+    "group": "primitives",
+    "description": "Modal dialogs, license gates, command palettes, and floating HUDs."
+  },
+  {
+    "slug": "templates",
+    "label": "Full-Page Templates",
+    "icon": "Monitor",
+    "group": "layouts",
+    "description": "Complete multi-section landing pages and production website templates."
+  },
+  {
+    "slug": "audio-synthesizers",
+    "label": "Audio Synthesizers",
+    "icon": "Sparkles",
+    "group": "primitives",
+    "description": "Curated Audio Synthesizers components and resources."
+  }
+]
