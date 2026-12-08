@@ -13,7 +13,7 @@ const ROOT = process.cwd();
 const INDEX_PATH = path.join(ROOT, "src", "registry", "index.ts");
 const OUTPUT_PATH = path.join(ROOT, "registry.json");
 
-const homepage = (process.env.NEXT_PUBLIC_SITE_URL || "https://wui.dev").replace(
+const homepage = (process.env.NEXT_PUBLIC_SITE_URL || "https://wui.wafastarz.site").replace(
   /\/$/,
   ""
 );

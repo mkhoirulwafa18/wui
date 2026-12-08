@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "wui",
-  "homepage": "https://wui.dev",
+  "homepage": "https://wui.wafastarz.site",
   "items": [
     {
       "name": "setup",

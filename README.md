@@ -51,7 +51,7 @@
 ```json
 {
   "registries": {
-    "@wui": "https://wui.dev/r/{name}.json"
+    "@wui": "https://wui.wafastarz.site/r/{name}.json"
   }
 }
 ```

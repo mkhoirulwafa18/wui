@@ -15,7 +15,7 @@ const githubRepo =
 const githubUrl =
   process.env.NEXT_PUBLIC_GITHUB_URL || `https://github.com/${githubRepo}`;
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://wui.dev"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://wui.wafastarz.site"
 ).replace(/\/$/, "");
 const polarUrl =
   process.env.NEXT_PUBLIC_POLAR_URL || "https://polar.sh";
@@ -24,7 +24,7 @@ const githubSponsorsUrl =
   `https://github.com/sponsors/${githubRepo.split("/")[0]}`;
 const kofiUrl = process.env.NEXT_PUBLIC_KOFI_URL || "https://ko-fi.com";
 const contactEmail =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@wui.dev";
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "wui@wafastarz.site";
 
 export const SITE_CONFIG = {
   name: "WUI",
