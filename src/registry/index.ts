@@ -53,6 +53,7 @@ import { ScrollSplitTiltDemo } from "@/registry/resources/scroll-animations/scro
 import { TemplateCreativeStudioDemo } from "@/registry/templates/template-creative-studio";
 import { ShopEditorialCatalog } from "@/registry/templates/shop-editorial-catalog";
 import { ThreeDPetsTemplate } from "@/registry/templates/3d-pets";
+import { TemplateGenerativeStudio } from "@/registry/templates/template-generative-studio";
 
 import categoriesJson from "@/registry/categories.json";
 
@@ -2970,6 +2971,63 @@ const rawRegistry: WuiRegistryItem[] = [
         type: "boolean",
         label: "Floating HUD Pill",
         defaultValue: false,
+      },
+    },
+  },
+  {
+    name: "template-generative-studio",
+    title: "KOVA Studio — Generative Editorial Template",
+    description:
+      "Full-page editorial creative studio template engineered with a 2-pass WebGL2 spectral chromatic aberration & ping-pong cursor FBO lens, 4 opposite-direction vertical hero portrait marquees, floating pill navbar with live light/dark switcher, GSAP ScrollTrigger word-scrubbed statements, asymmetric services grid, sticky 100vh portfolio stack, 3-column pinned reviews, signal-vermilion showreel expansion, red curtain portrait wipe, and 5-panel filmstrip footer. Structured with cleanly exported primitives and sections ready for standalone extraction.",
+    type: "registry:block",
+    itemType: "template",
+    category: "templates",
+    categories: ["templates", "sections-layouts", "scroll-animations", "3d-webgl"],
+    tier: "pro",
+    engines: ["gsap", "three"],
+    level: 3,
+    defaultTheme: "original",
+    featuredSpan: "full",
+    previewChoreography: "scroll-scrub",
+    component: TemplateGenerativeStudio,
+    file: "src/registry/templates/template-generative-studio.tsx",
+    registryDependencies: [],
+    defaultZoom: 1,
+    controls: {
+      brandName: {
+        type: "text",
+        label: "Studio Wordmark",
+        defaultValue: "KOVA STUDIO",
+      },
+      initialColorMode: {
+        type: "select",
+        label: "Color Polarity",
+        options: [
+          { label: "Porcelain Light", value: "light" },
+          { label: "Obsidian Dark", value: "dark" },
+        ],
+        defaultValue: "light",
+      },
+      showPreloader: {
+        type: "boolean",
+        label: "Red Curtain Preloader",
+        defaultValue: false,
+      },
+      shaderMouseStrength: {
+        type: "slider",
+        label: "Hero Chromatic Lens",
+        min: 0,
+        max: 300,
+        step: 10,
+        defaultValue: 200,
+      },
+      showreelChromaticRadius: {
+        type: "slider",
+        label: "Showreel Fringe Radius",
+        min: 0,
+        max: 90,
+        step: 5,
+        defaultValue: 50,
       },
     },
   },

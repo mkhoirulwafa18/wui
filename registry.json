@@ -960,6 +960,24 @@
           "target": "components/templates/3d-pets.tsx"
         }
       ]
+    },
+    {
+      "name": "template-generative-studio",
+      "type": "registry:block",
+      "title": "KOVA Studio — Generative Editorial Template",
+      "description": "Full-page editorial creative studio template engineered with a 2-pass WebGL2 spectral chromatic aberration & ping-pong cursor FBO lens, 4 opposite-direction vertical hero portrait marquees, floating pill navbar with live light/dark switcher, GSAP ScrollTrigger word-scrubbed statements, asymmetric services grid, sticky 100vh portfolio stack, 3-column pinned reviews, signal-vermilion showreel expansion, red curtain portrait wipe, and 5-panel filmstrip footer. Structured with cleanly exported primitives and sections ready for standalone extraction.",
+      "dependencies": [
+        "lucide-react",
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/templates/template-generative-studio.tsx",
+          "type": "registry:block",
+          "target": "components/templates/template-generative-studio.tsx"
+        }
+      ]
     }
   ]
 }
