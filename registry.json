@@ -1075,6 +1075,40 @@
           "target": "components/templates/template-generative-studio.tsx"
         }
       ]
+    },
+    {
+      "name": "hover-lookbook-card",
+      "type": "registry:ui",
+      "title": "Lookbook Shader Card (8 Variations)",
+      "description": "Self-contained WebGL2 GLSL 300 es + GSAP 3.15 hover plate supporting all 8 physical card reveal engines: Shadow-First luminance sweep, Liquid Glass chromatic drop, Reach quickTo polygon, Lift 3-tone strata, Peel archival print fold, Melt 48x60 thermal diffusion, Liquid 16-metaball frost glass, and Channel scan-band grain.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/hover-interactions/hover-lookbook-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-lookbook-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-lookbook-hover",
+      "type": "registry:block",
+      "title": "Editorial Lookbook Hover Archive (All 8 Shaders)",
+      "description": "Museum-grade 6-plate sculptural lookbook section combining all 8 interactive WebGL2 + GSAP hover transitions (Shadow-First, Glass, Reach, Lift, Peel, Melt, Liquid, Channel) with live edition switching, mineral pigment palettes, and keyboard/touch accessibility.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/gallery/section-lookbook-hover.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-lookbook-hover.tsx"
+        }
+      ]
     }
   ]
 }

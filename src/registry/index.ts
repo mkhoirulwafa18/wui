@@ -54,6 +54,8 @@ import { NavFloatingPillDemo } from "@/registry/sections/headers/nav-floating-pi
 import { SectionFlipPillars } from "@/registry/sections/about/section-flip-pillars";
 import { SectionShowreelExpansion } from "@/registry/sections/cta/section-showreel-expansion";
 import { SectionCurtainWipeCta } from "@/registry/sections/cta/section-curtain-wipe-cta";
+import { HoverLookbookCardDemo } from "@/registry/resources/hover-interactions/hover-lookbook-card";
+import { SectionLookbookHover } from "@/registry/sections/gallery/section-lookbook-hover";
 
 // Full-Page Templates
 import { TemplateCreativeStudioDemo } from "@/registry/templates/template-creative-studio";
@@ -3274,6 +3276,114 @@ const rawRegistry: WuiRegistryItem[] = [
         max: 70,
         step: 4,
         defaultValue: 32,
+      },
+    },
+  },
+  {
+    name: "hover-lookbook-card",
+    title: "Lookbook Shader Card (8 Variations)",
+    description:
+      "Self-contained WebGL2 GLSL 300 es + GSAP 3.15 hover plate supporting all 8 physical card reveal engines: Shadow-First luminance sweep, Liquid Glass chromatic drop, Reach quickTo polygon, Lift 3-tone strata, Peel archival print fold, Melt 48x60 thermal diffusion, Liquid 16-metaball frost glass, and Channel scan-band grain.",
+    type: "registry:block",
+    itemType: "primitive",
+    category: "hover-interactions",
+    categories: ["hover-interactions", "gallery-images", "3d-webgl", "visual-effects"],
+    tier: "pro",
+    engines: ["gsap", "three"],
+    level: 3,
+    defaultTheme: "cream",
+    featuredSpan: "half",
+    previewChoreography: "hover-cards",
+    component: HoverLookbookCardDemo,
+    file: "src/registry/resources/hover-interactions/hover-lookbook-card.tsx",
+    registryDependencies: [],
+    defaultZoom: 1,
+    controls: {
+      effect: {
+        type: "select",
+        label: "Shader Variation",
+        options: [
+          { label: "01 · Shadow-First (Luminance Wipe)", value: "shadow-first" },
+          { label: "02 · Glass (Chromatic Droplet)", value: "glass" },
+          { label: "03 · Reach (GSAP quickTo Edge)", value: "reach" },
+          { label: "04 · Lift (3-Strata Tonal Slide)", value: "lift" },
+          { label: "05 · Peel (Corner Print Fold)", value: "peel" },
+          { label: "06 · Melt (Thermal Gravity Sag)", value: "melt" },
+          { label: "07 · Liquid (Frosted Metaballs)", value: "liquid" },
+          { label: "08 · Channel (Band Static Grain)", value: "channel" },
+        ],
+        defaultValue: "glass",
+      },
+      label: {
+        type: "text",
+        label: "Card Label",
+        defaultValue: "Plate",
+      },
+      caption: {
+        type: "text",
+        label: "Title",
+        defaultValue: "Fluted Glass Monolith",
+      },
+      speed: {
+        type: "slider",
+        label: "Motion Speed",
+        min: 0.5,
+        max: 2,
+        step: 0.1,
+        defaultValue: 1,
+        unit: "x",
+      },
+    },
+  },
+  {
+    name: "section-lookbook-hover",
+    title: "Editorial Lookbook Hover Archive (All 8 Shaders)",
+    description:
+      "Museum-grade 6-plate sculptural lookbook section combining all 8 interactive WebGL2 + GSAP hover transitions (Shadow-First, Glass, Reach, Lift, Peel, Melt, Liquid, Channel) with live edition switching, mineral pigment palettes, and keyboard/touch accessibility.",
+    type: "registry:block",
+    itemType: "section",
+    category: "gallery-images",
+    categories: ["gallery-images", "hover-interactions", "3d-webgl", "sections-layouts"],
+    tier: "pro",
+    engines: ["gsap", "three"],
+    level: 3,
+    defaultTheme: "cream",
+    featuredSpan: "full",
+    previewChoreography: "hover-cards",
+    component: SectionLookbookHover,
+    file: "src/registry/sections/gallery/section-lookbook-hover.tsx",
+    registryDependencies: [],
+    composedOf: ["hover-lookbook-card"],
+    defaultZoom: 1,
+    controls: {
+      effect: {
+        type: "select",
+        label: "Active Shader Edition",
+        options: [
+          { label: "01 · Shadow-First (Chiaroscuro)", value: "shadow-first" },
+          { label: "02 · Glass (Refraction)", value: "glass" },
+          { label: "03 · Reach (Tension)", value: "reach" },
+          { label: "04 · Lift (Strata)", value: "lift" },
+          { label: "05 · Peel (Folio)", value: "peel" },
+          { label: "06 · Melt (Thermal)", value: "melt" },
+          { label: "07 · Liquid (Meniscus)", value: "liquid" },
+          { label: "08 · Channel (Interference)", value: "channel" },
+        ],
+        defaultValue: "glass",
+      },
+      studioName: {
+        type: "text",
+        label: "Archive Label",
+        defaultValue: "Wafastarz Archive",
+      },
+      speed: {
+        type: "slider",
+        label: "Shader Speed",
+        min: 0.5,
+        max: 2,
+        step: 0.1,
+        defaultValue: 1,
+        unit: "x",
       },
     },
   },
