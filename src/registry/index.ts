@@ -2976,9 +2976,9 @@ const rawRegistry: WuiRegistryItem[] = [
   },
   {
     name: "template-generative-studio",
-    title: "KOVA Studio — Generative Editorial Template",
+    title: "Wafastarz Studio — Spatial Optics & Motion Template",
     description:
-      "Full-page editorial creative studio template engineered with a 2-pass WebGL2 spectral chromatic aberration & ping-pong cursor FBO lens, 4 opposite-direction vertical hero portrait marquees, floating pill navbar with live light/dark switcher, GSAP ScrollTrigger word-scrubbed statements, asymmetric services grid, sticky 100vh portfolio stack, 3-column pinned reviews, signal-vermilion showreel expansion, red curtain portrait wipe, and 5-panel filmstrip footer. Structured with cleanly exported primitives and sections ready for standalone extraction.",
+      "Full-page spatial optics and kinetic design studio template engineered with a 2-pass WebGL2 34-tap spectral chromatic aberration & ping-pong cursor FBO lens (switchable Radial Prism / Curled Glass modes), asymmetric split-stage parallax hero, floating pill navbar with roll-up links & live light/dark polarity toggle, GSAP ScrollTrigger word-scrubbed thesis, 3D rotateX hover flip pillar cards, 12-column architectural capabilities bento, luminous sticky exhibition stack with zero active dimming, 3-column pinned impact ledger, burnt-copper motion archive expansion, copper curtain optical wipe, and 5-panel gallery footer.",
     type: "registry:block",
     itemType: "template",
     category: "templates",
@@ -2997,33 +2997,33 @@ const rawRegistry: WuiRegistryItem[] = [
       brandName: {
         type: "text",
         label: "Studio Wordmark",
-        defaultValue: "KOVA STUDIO",
+        defaultValue: "WAFASTARZ STUDIO",
       },
       initialColorMode: {
         type: "select",
-        label: "Color Polarity",
+        label: "Gallery Polarity",
         options: [
-          { label: "Porcelain Light", value: "light" },
+          { label: "Travertine Light", value: "light" },
           { label: "Obsidian Dark", value: "dark" },
         ],
         defaultValue: "light",
       },
       showPreloader: {
         type: "boolean",
-        label: "Red Curtain Preloader",
+        label: "Copper Curtain Preloader",
         defaultValue: false,
       },
       shaderMouseStrength: {
         type: "slider",
-        label: "Hero Chromatic Lens",
+        label: "Hero Optical Refraction",
         min: 0,
         max: 300,
         step: 10,
-        defaultValue: 200,
+        defaultValue: 220,
       },
       showreelChromaticRadius: {
         type: "slider",
-        label: "Showreel Fringe Radius",
+        label: "Archive Prism Fringe",
         min: 0,
         max: 90,
         step: 5,

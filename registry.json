@@ -964,8 +964,8 @@
     {
       "name": "template-generative-studio",
       "type": "registry:block",
-      "title": "KOVA Studio — Generative Editorial Template",
-      "description": "Full-page editorial creative studio template engineered with a 2-pass WebGL2 spectral chromatic aberration & ping-pong cursor FBO lens, 4 opposite-direction vertical hero portrait marquees, floating pill navbar with live light/dark switcher, GSAP ScrollTrigger word-scrubbed statements, asymmetric services grid, sticky 100vh portfolio stack, 3-column pinned reviews, signal-vermilion showreel expansion, red curtain portrait wipe, and 5-panel filmstrip footer. Structured with cleanly exported primitives and sections ready for standalone extraction.",
+      "title": "Wafastarz Studio — Spatial Optics & Motion Template",
+      "description": "Full-page spatial optics and kinetic design studio template engineered with a 2-pass WebGL2 34-tap spectral chromatic aberration & ping-pong cursor FBO lens (switchable Radial Prism / Curled Glass modes), asymmetric split-stage parallax hero, floating pill navbar with roll-up links & live light/dark polarity toggle, GSAP ScrollTrigger word-scrubbed thesis, 3D rotateX hover flip pillar cards, 12-column architectural capabilities bento, luminous sticky exhibition stack with zero active dimming, 3-column pinned impact ledger, burnt-copper motion archive expansion, copper curtain optical wipe, and 5-panel gallery footer.",
       "dependencies": [
         "lucide-react",
         "gsap",

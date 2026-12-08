@@ -29,14 +29,16 @@ Whenever building or reversing a section from a reference capture:
      * For `ScrollTrigger`, replicate exact `pin`, `scrub` damping (numeric lag like `1.2`), `start`/`end` ratios, and velocity skew/banking (`self.getVelocity()`).
      * For cursor/magnetic tracking, use `gsap.quickTo(el, "x", { duration, ease })` for 60fps zero-allocation tracking.
 
-### LAW 2 — TWO-STAGE PIPELINE (STAGE 1: 1:1 TWIN -> STAGE 2: NICHE RE-SKIN)
-- **Stage 1 (`1:1 Exact Twin`)**:
-  Build the section to match the reference website 99.9% identically in stack (Three.js and/or GSAP), timeline sequencing, scroll scrubbing, lighting/shaders, layout geometry, and original reference colors first so visual and mechanical parity can be verified.
-- **Stage 2 (`In-Place Niche & Theme Re-Skin`)**:
-  When triggering Stage 2 (e.g. converting cinema disc to indie vinyl, or architectural footer to luxury automotive):
-  * **KEEP 100% INTACT**: The spatial layout, 3D camera/orbit geometry, GSAP timelines/ScrollTriggers, Three.js lighting/physics, and hover micro-interactions.
-  * **DO NOT** invent a different layout or bloated dashboard UI.
-  * **AUTHENTIC CRAFT & PALETTE FREEDOM**: If the section thrives best in its bespoke original art direction or signature colorway, keep it as `original` (`defaultTheme: "original"`). Additionally, ensure it can cleanly adapt to WUI's 5 curated palettes (`obsidian`, `alabaster`, `cream`, `stone`, `cobalt`) so users get the best of both worlds.
+### LAW 2 — TWO-STAGE PIPELINE (STAGE 1: MECHANICS STUDY -> STAGE 2: ORIGINAL RE-ARCHITECTURE)
+- **Stage 1 (`Mechanical & Physics Study`)**:
+  Analyze the reference with REA v3 (`BUNDLE_ANALYSIS.md`, `TELEMETRY_REPORT.json`, `TRACK 1–4`) to extract 100% of the genuine technical stack: WebGL2/Three.js shaders, GSAP `ScrollTrigger` timelines, **hero & section parallax speed ratios**, **sticky stack transforms**, and **card/button hover computed-style deltas**.
+- **Stage 2 (`Original Structural & Art-Direction Re-Architecture`)**:
+  When shipping any WUI Vault template, section, or primitive:
+  * **KEEP 100% INTACT (CORE ENGINE & PHYSICS)**: The genuine WebGL2/Three.js shaders, cursor physics, GSAP timelines/ScrollTriggers, measured parallax depth ratios, and card/button hover micro-interactions.
+  * **MATERIALLY RE-ARCHITECT THE LAYOUT**: Never ship a slot-for-slot visual clone of the reference hero or sections. Redesign the layout composition, grid rhythm, and framing so the block feels unmistakably original while celebrating the core interactive mechanic.
+  * **DISTINCT CONCEPT, SHARP IMAGERY & 100% ORIGINAL COPY**: Never imitate the reference's photo subjects, color pairings, or wording. Invent a fresh brand identity, ultra-sharp art-directed visuals, and completely original copy in every section.
+  * **CRISP STICKY STACKING RULE**: Never darken or place a black overlay over the currently active sticky card. Trigger subtle recession ONLY on the covered card as the *next* slide physically enters from the bottom (`trigger: slides[idx + 1], start: "top bottom", end: "top top"`).
+  * **AUTHENTIC CRAFT & PALETTE FREEDOM**: Keep bespoke signature aesthetics as `original` (`defaultTheme: "original"`) while also cleanly adapting to WUI's 5 curated palettes (`obsidian`, `alabaster`, `cream`, `stone`, `cobalt`).
 
 ---
 

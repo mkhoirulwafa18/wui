@@ -111,10 +111,12 @@ export function buildStage2Prompt(input: ReaPromptInput): string {
 STAGE 2 — ORIGINALIZE & DE-CLONE \`${targetFile}\` (Target Niche: "${niche}").
 Reference manifest: @${baseDir}/ASSET_MANIFEST.json & @${baseDir}/TELEMETRY_REPORT.json.
 
-Strict Originalization Rules:
-1. **KEEP 100% INTACT**: Spatial layout, camera/orbit math, GSAP timelines, ScrollTrigger scrub ratios, shaders, and hover micro-interactions.
-2. **ZERO CLONE ARTIFACTS**: Replace all reference brand names, logos, proprietary fonts, and reference media according to the Asset Replacement Manifest below so the result looks unmistakably original.
-3. **DUAL-THEME SUPPORT**: Preserve signature bespoke styling under \`defaultTheme: "${input.theme}"\` AND ensure clean adaptation across all 5 WUI semantic palettes (\`obsidian\`, \`alabaster\`, \`cream\`, \`stone\`, \`cobalt\`).
+Strict Originalization & Re-Architecture Rules:
+1. **KEEP 100% INTACT (ENGINE & INTERACTIVE PHYSICS)**: Preserve the core technical engine (${input.engineLock.toUpperCase()}), WebGL/Three.js shaders, cursor refraction/physics, GSAP timelines, measured hero/section parallax ratios, and card/button hover micro-interactions documented in \`TRACK 4\` of \`BUNDLE_ANALYSIS.md\`.
+2. **MATERIALLY RE-ARCHITECT THE LAYOUT**: Do NOT clone the reference hero or section layout slot-for-slot. Redesign the composition, grid proportions, and typographic framing into an original architecture that highlights the core interactive mechanic even better.
+3. **100% FRESH CONCEPT, SHARP IMAGERY & ORIGINAL WORDING**: Never mimic the reference's photo subjects, color pairings, or phrasing. Create a distinct brand/studio world with crisp high-resolution original media and brand-new copy across every eyebrow, headline, card, testimonial, and CTA.
+4. **CRISP STICKY STACKING**: Never darken or dim the currently active sticky card — trigger subtle scale/depth recession ONLY on the covered card as the *next* slide enters from the bottom.
+5. **DUAL-THEME SUPPORT**: Preserve signature bespoke styling under \`defaultTheme: "${input.theme}"\` AND ensure clean adaptation across all 5 WUI semantic palettes (\`obsidian\`, \`alabaster\`, \`cream\`, \`stone\`, \`cobalt\`).
 
 ${formatAssetManifestSection(input.assetManifest)}
 

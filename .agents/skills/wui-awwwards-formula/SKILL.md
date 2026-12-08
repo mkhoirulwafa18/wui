@@ -67,3 +67,13 @@ When reverse-engineering or converting vanilla HTML/Astro/Webflow/CodePen/Codrop
    - Allow dynamic theme interpolation so switching between `obsidian`, `alabaster`, `cream`, `stone`, and `cobalt` immediately re-themes the entire section.
 4. **Single-File KISS Packaging**:
    - Keep sections 100% self-contained in a single `.tsx` file unless using our shared `<ThreeSceneShell />` or Three.js helper.
+
+---
+
+## Rule 4: Original Re-Architecture & Full Interaction Fidelity
+
+When building from any REA reference capture:
+1. **Re-Architect the Composition**: Extract the core interactive mechanic (e.g., WebGL2 cursor refraction lens, pinned typography convergence, scrubbed reveals, sticky stacks), then **redesign the hero and section layouts** so they never look like a slot-for-slot visual clone of the reference.
+2. **Fresh Visual World & Copy**: Never imitate the reference's photographic subjects, color pairings, or headline phrasing. Use ultra-sharp original art direction and 100% original wording across every section.
+3. **Audit & Preserve Hover + Parallax Micro-Interactions**: Always inspect `TRACK 4` of REA's `BUNDLE_ANALYSIS.md` (`parallaxLayers`, `stickyStacks`, `hoverDeltas`) and implement rich, purposeful card hover animations (image scale/tilt, corner metadata reveals, magnetic border/pill motion) and multi-depth scroll parallax across the hero and every section.
+4. **Crisp Sticky Stacking**: Never dim or darken the currently active sticky card (`brightness` filter or dark overlay while active). Keep the active slide 100% vibrant and trigger subtle recession (`scale`, `borderRadius`) ONLY on the covered slide as the *next* slide (`slides[idx + 1]`) enters from below.

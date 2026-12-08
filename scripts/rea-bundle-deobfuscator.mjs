@@ -1206,34 +1206,67 @@ ${
 
 ---
 
+## 🎯 TRACK 4: Hero/Section Parallax, Sticky Stacks & Card Hover Micro-Interactions
+${(() => {
+  const probes = options?.runtimeTelemetry?.interactionProbes;
+  const staticParallax = [...(jsSource || "").matchAll(/__framer__speed\s*:\s*([0-9.-]+)/g)].map((m) => m[1]).slice(0, 12);
+  const staticHovers = [...(jsSource || "").matchAll(/"([A-Za-z0-9_-]+-hover)"\s*:\s*\{([^}]{1,140})\}/g)].map((m) => `${m[1]}: {${m[2].replace(/\s+/g, " ").trim()}}`).slice(0, 12);
+  if (!probes) return "_No interactive hover/parallax telemetry recorded._";
+  const pLines = (probes.parallaxLayers || [])
+    .slice(0, 10)
+    .map(
+      (p) =>
+        `- **\`<${p.tag}>\`** (${p.size}${p.text ? ` · "${p.text}"` : ""}): speedRatio=\`${p.speedRatio}\`, drift=\`${p.parallaxDriftPx}px\`, transform: \`${p.transformBefore}\` → \`${p.transformAfter}\``
+    )
+    .join("\n");
+  const sLines = (probes.stickyStacks || [])
+    .slice(0, 8)
+    .map(
+      (s) =>
+        `- **Sticky \`<${s.tag}>\`** (h=\`${s.height}px\`${s.text ? ` · "${s.text}"` : ""}): transform \`${s.transformAt0}\` → \`${s.transformAt400}\`, filter \`${s.filterAt0}\` → \`${s.filterAt400}\``
+    )
+    .join("\n");
+  const hLines = (probes.hoverDeltas || [])
+    .slice(0, 12)
+    .map(
+      (h) =>
+        `- **Hover \`<${h.tag}>\`** (${h.size}${h.text ? ` · "${h.text}"` : ""}): \`${JSON.stringify(h.diffs)}\``
+    )
+    .join("\n");
+  const extraStatic = (staticParallax.length || staticHovers.length) ? `\n\n### D. Static Bundle Parallax & Hover Variants\n- **Parallax Speeds**: ${staticParallax.join(", ") || "none"}\n- **Hover Variants**: ${staticHovers.map((h) => "`" + h + "`").join(" | ") || "none"}` : "";
+  return `### A. Measured Parallax Layers (${probes.parallaxLayers?.length || 0})\n${pLines || "_None detected_"}\n\n### B. Sticky / Pinned Stack Layers (${probes.stickyStacks?.length || 0})\n${sLines || "_None detected_"}\n\n### C. Card & Interactive Hover Deltas (${probes.hoverDeltas?.length || 0})\n${hLines || "_None detected_"}${extraStatic}`;
+})()}
+
+---
+
 ## 🚀 2-Stage Antigravity Prompts
 
-### [Stage 1: 1:1 Twin Rebuild Prompt]
+### [Stage 1: Mechanical Study & Physics Benchmark Prompt]
 \`\`\`markdown
 @.agents/skills/wui-awwwards-formula/SKILL.md
 @.agents/skills/awwwards-animations/SKILL.md
 @.agents/skills/vercel-react-best-practices/SKILL.md
-Read @_references/full-sites/${slug}/BUNDLE_ANALYSIS.md and @_references/full-sites/${slug}/deobfuscated/.
-Reference local mirrored textures and assets at \`@_references/full-sites/${slug}/files/\`.
+Read @_references/full-sites/${slug}/BUNDLE_ANALYSIS.md, @_references/full-sites/${slug}/TELEMETRY_REPORT.json, and @_references/full-sites/${slug}/deobfuscated/.
+Inspect TRACK 1–4 (WebGL shaders, GSAP timelines, hero/section parallax speed ratios, sticky stacks, and card hover deltas).
 
-Build the 99.9% 1:1 EXACT TWIN of this site section at \`src/registry/sections/heroes/${slug}.tsx\`.
-Strict Engine Parity: Use ${mandatoryEngine.toUpperCase()} with the exact extracted physics, lighting, and timeline sequencing.
-Do NOT downgrade the stack or modify the visual composition. Verify with \`bun run build\`.
+Extract the exact core interactive mechanics using ${mandatoryEngine.toUpperCase()} — NEVER downgrade WebGL2/Three.js shaders, GSAP ScrollTrigger scrubs, parallax ratios, or hover micro-interactions.
 \`\`\`
 
-### [Stage 2: In-Place Niche & Theme Re-Skin Prompt]
+### [Stage 2: Original Re-Architecture & Art-Direction Craft Prompt]
 \`\`\`markdown
 @.agents/skills/wui-awwwards-formula/SKILL.md
 @.agents/skills/awwwards-site-craft/SKILL.md
 @.agents/skills/vercel-react-best-practices/SKILL.md
-Read @_references/full-sites/${slug}/BUNDLE_ANALYSIS.md and \`src/registry/sections/heroes/${slug}.tsx\`.
+Read @_references/full-sites/${slug}/BUNDLE_ANALYSIS.md and @_references/full-sites/${slug}/TELEMETRY_REPORT.json.
 
-Re-skin this section to the target niche: "[INSERT TARGET NICHE OR PRODUCT CONCEPT HERE]"
-Rules:
-1. KEEP 100% INTACT: The spatial layout, 3D camera/orbit geometry, GSAP timelines, Three.js lighting rig, and micro-interactions.
-2. DO NOT invent a new layout.
-3. Replace domain copywriting, artwork, and bind colors to WUI's 5 semantic themes (\`bg-background\`, \`text-foreground\`, \`border-border\`).
-4. Overwrite in-place and verify with \`bun run build\`.
+Build a 100% ORIGINAL WUI block/template inspired by the core mechanics for target niche/brand: "[INSERT TARGET BRAND OR CONCEPT HERE]"
+Mandatory Anti-Clone & Craft Rules:
+1. KEEP 100% INTACT (ENGINE & PHYSICS): The underlying technical engine (${mandatoryEngine.toUpperCase()}), WebGL/Three.js shaders, cursor physics, GSAP ScrollTrigger choreography, measured parallax speed curves, and card/button hover micro-interactions from TRACK 4.
+2. MATERIALLY RE-ARCHITECT THE LAYOUT: Do NOT copy the reference hero or section layout slot-for-slot. Redesign the composition, grid structure, visual rhythm, and typographic hierarchy so it feels unmistakably original while spotlighting the core interactive mechanic.
+3. DISTINCT VISUAL CONCEPT & ULTRA-SHARP IMAGERY: Never imitate the reference's visual subjects, poses, or signature color pairings. Invent a fresh concept with high-resolution original artwork.
+4. 100% ORIGINAL WORDING: Rewrite every eyebrow, headline, subhead, pillar, process row, testimonial, and CTA from scratch.
+5. CLEAN STACKING & DUAL-THEME FREEDOM: Never darken an active sticky card prematurely—only gently recede a card when the *next* slide physically enters from below. Support \`defaultTheme: "original"\` + WUI's 5 semantic palettes.
+6. Verify with \`bun x tsc --noEmit\`, \`bun run build\`, \`bun run registry:record --slug <slug>\`, and visual Playwright audit.
 \`\`\`
 `;
 

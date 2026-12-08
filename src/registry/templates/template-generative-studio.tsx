@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -17,13 +17,13 @@ if (typeof window !== "undefined") {
 export interface TemplateGenerativeStudioProps {
   /** Studio brand name rendered in the floating pill nav, hero, and footer */
   brandName?: string;
-  /** Initial light/dark polarity of the editorial canvas */
+  /** Initial light/dark polarity of the gallery canvas */
   initialColorMode?: "light" | "dark";
-  /** Whether to play the signal-red opening curtain preloader on initial load */
+  /** Whether to play the burnt-copper opening curtain preloader on initial load */
   showPreloader?: boolean;
-  /** Interactive WebGL2 cursor chromatic aberration strength (0 - 300) */
+  /** Interactive WebGL2 cursor chromatic refraction strength (0 - 300) */
   shaderMouseStrength?: number;
-  /** Showreel anamorphic radial chromatic aberration radius (0 - 90) */
+  /** Motion archive anamorphic radial chromatic aberration radius (0 - 90) */
   showreelChromaticRadius?: number;
   /** Optional className on outer template container */
   className?: string;
@@ -32,13 +32,13 @@ export interface TemplateGenerativeStudioProps {
 export interface WebGLChromaticLensProps {
   src: string;
   alt: string;
-  /** 0 = Radial, 1 = Uniform, 2 = Curled Glass Edges */
+  /** 0 = Radial Prism, 1 = Uniform Shift, 2 = Curled Optical Glass Edges */
   mode?: 0 | 1 | 2;
-  /** Base radial/uniform aberration radius (0 = clean at rest, 50 = strong anamorphic fringe) */
+  /** Base radial/uniform aberration radius (0 = crisp at rest, 50 = anamorphic fringe) */
   radius?: number;
   /** Radial field scale (smaller = tighter center focus) */
   size?: number;
-  /** Cursor Gaussian bell chromatic strength */
+  /** Cursor Gaussian bell chromatic refraction strength */
   mouseStrength?: number;
   /** Cursor influence radius in aspect-corrected space */
   mouseSize?: number;
@@ -324,14 +324,14 @@ export function WebGLChromaticLens({
   mode = 0,
   radius = 0,
   size = 2,
-  mouseStrength = 200,
-  mouseSize = 0.52,
+  mouseStrength = 220,
+  mouseSize = 0.55,
   definition = 0.03,
-  edge = 2,
-  falloff = 3,
-  swirl = 3,
-  strength = 120,
-  dispersion = 0.2,
+  edge = 1.6,
+  falloff = 2.8,
+  swirl = 2.6,
+  strength = 115,
+  dispersion = 0.28,
   animate = true,
   objectPosition = "center center",
   className = "",
@@ -400,7 +400,6 @@ export function WebGLChromaticLens({
       return;
     }
 
-    // Full-screen quad VAO
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     const quadData = new Float32Array([
@@ -430,7 +429,6 @@ export function WebGLChromaticLens({
     bindAttribs(mainProg);
     bindAttribs(mouseProg);
 
-    // Ping-pong 1x1 FBO for FPS-normalized cursor chasing
     const createStateTarget = () => {
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -458,7 +456,6 @@ export function WebGLChromaticLens({
     const pingPong = [createStateTarget(), createStateTarget()];
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
-    // Media texture
     const mediaTex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, mediaTex);
     gl.texImage2D(
@@ -492,7 +489,6 @@ export function WebGLChromaticLens({
     };
     img.src = src;
 
-    // Cache uniform locations
     const mLoc = {
       buffer: gl.getUniformLocation(mouseProg, "u_mouseState_buffer"),
       dt: gl.getUniformLocation(mouseProg, "u_deltaTime"),
@@ -526,7 +522,6 @@ export function WebGLChromaticLens({
       pixelRatio: gl.getUniformLocation(mainProg, "u_pixelRatio"),
     };
 
-    // Pointer tracking
     const pointer = { x: 0.5, y: 0.5, hover: 0 };
     const onPointerMove = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect();
@@ -546,7 +541,6 @@ export function WebGLChromaticLens({
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     wrap.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
-    // Resize observer with capped DPR
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -562,7 +556,6 @@ export function WebGLChromaticLens({
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
 
-    // Visibility & offscreen gating
     let isVisible = true;
     const io = new IntersectionObserver(
       (entries) => {
@@ -601,7 +594,7 @@ export function WebGLChromaticLens({
 
       gl.bindVertexArray(vao);
 
-      // Pass 1: Update smoothed cursor FBO
+      // Pass 1: Update smoothed ping-pong cursor state FBO
       gl.bindFramebuffer(gl.FRAMEBUFFER, dstState.fbo);
       gl.viewport(0, 0, 1, 1);
       gl.useProgram(mouseProg);
@@ -613,7 +606,7 @@ export function WebGLChromaticLens({
       gl.uniform1f(mLoc.hover, pointer.hover);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      // Pass 2: Main spectral chromatic aberration pass
+      // Pass 2: Spectral chromatic refraction + optional curled glass edge warp
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(mainProg);
@@ -676,7 +669,6 @@ export function WebGLChromaticLens({
 
   return (
     <div ref={wrapRef} className={`relative overflow-hidden ${className}`}>
-      {/* Static poster fallback — instant first frame & reduced-motion fallback */}
       <img
         src={src}
         alt={alt}
@@ -705,6 +697,7 @@ export interface ScrubbedSerifStatementProps {
   leadSentence: string;
   revealSentence: string;
   caption?: string;
+  align?: "left" | "center";
   accentColor?: string;
   className?: string;
 }
@@ -714,7 +707,8 @@ export function ScrubbedSerifStatement({
   leadSentence,
   revealSentence,
   caption,
-  accentColor = "#E9281F",
+  align = "left",
+  accentColor = "#C84B24",
   className = "",
 }: ScrubbedSerifStatementProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -724,19 +718,19 @@ export function ScrubbedSerifStatement({
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const wordNodes = containerRef.current?.querySelectorAll(".kova-scrub-word");
+        const wordNodes = containerRef.current?.querySelectorAll(".wfs-scrub-word");
         if (!wordNodes?.length) return;
         gsap.fromTo(
           wordNodes,
-          { opacity: 0.14 },
+          { opacity: 0.16 },
           {
             opacity: 1,
             stagger: 0.08,
             ease: "none",
             scrollTrigger: {
               trigger: containerRef.current,
-              start: "top 78%",
-              end: "bottom 52%",
+              start: "top 82%",
+              end: "bottom 54%",
               scrub: 1.1,
             },
           }
@@ -746,27 +740,29 @@ export function ScrubbedSerifStatement({
     { scope: containerRef }
   );
 
+  const alignCls = align === "center" ? "text-center mx-auto" : "text-left";
+
   return (
-    <div ref={containerRef} className={`text-center max-w-4xl mx-auto px-6 ${className}`}>
+    <div ref={containerRef} className={`max-w-4xl ${alignCls} ${className}`}>
       <p
-        className="text-xs sm:text-sm uppercase tracking-[0.06em] mb-6"
-        style={{ fontFamily: "var(--font-instrument-serif), serif", color: accentColor }}
+        className="text-xs uppercase tracking-[0.16em] mb-5 font-mono font-medium"
+        style={{ color: accentColor }}
       >
         {eyebrow}
       </p>
 
       <h2
         aria-label={`${leadSentence} ${revealSentence}`}
-        className="text-[clamp(2.35rem,5.2vw,4.65rem)] leading-[1.06] tracking-[-0.03em] font-normal"
+        className="text-[clamp(2.2rem,4.8vw,4.3rem)] leading-[1.06] tracking-[-0.03em] font-normal"
         style={{ fontFamily: "var(--font-instrument-serif), serif" }}
       >
-        <span aria-hidden="true" className="block" style={{ color: accentColor }}>
-          {leadSentence}
+        <span aria-hidden="true" className="italic" style={{ color: accentColor }}>
+          {leadSentence}{" "}
         </span>
         <span aria-hidden="true" className="inline">
           {words.map((word, idx) => (
             <React.Fragment key={`${word}-${idx}`}>
-              <span className="kova-scrub-word inline-block will-change-[opacity]">
+              <span className="wfs-scrub-word inline-block will-change-[opacity]">
                 {word}
               </span>
               {idx < words.length - 1 ? " " : ""}
@@ -776,7 +772,11 @@ export function ScrubbedSerifStatement({
       </h2>
 
       {caption && (
-        <p className="mt-8 mx-auto max-w-[34ch] text-[11px] sm:text-xs uppercase tracking-[0.08em] leading-[1.6] opacity-60 font-medium">
+        <p
+          className={`mt-6 max-w-[46ch] text-xs uppercase tracking-[0.09em] leading-[1.65] opacity-65 font-medium ${
+            align === "center" ? "mx-auto" : ""
+          }`}
+        >
           {caption}
         </p>
       )}
@@ -785,28 +785,24 @@ export function ScrubbedSerifStatement({
 }
 
 // ============================================================================
-// PRIMITIVE 3: EditorialDiagonalHeading (Extractable 3-Part Staggered Header)
+// PRIMITIVE 3: EditorialDiagonalHeading (Extractable Architectural Header)
 // ============================================================================
 
 export interface EditorialDiagonalHeadingProps {
-  topLeftTag: string;
+  indexTag: string;
   headline: string;
-  bottomRightTag: string;
+  accentNote: string;
   subtitle?: string;
-  leftMeta?: string;
-  rightMeta?: string;
   accentColor?: string;
   className?: string;
 }
 
 export function EditorialDiagonalHeading({
-  topLeftTag,
+  indexTag,
   headline,
-  bottomRightTag,
+  accentNote,
   subtitle,
-  leftMeta,
-  rightMeta,
-  accentColor = "#E9281F",
+  accentColor = "#C84B24",
   className = "",
 }: EditorialDiagonalHeadingProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -816,20 +812,20 @@ export function EditorialDiagonalHeading({
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const nodes = ref.current?.querySelectorAll(".kova-diag-char");
+        const nodes = ref.current?.querySelectorAll(".wfs-diag-char");
         if (!nodes?.length) return;
         gsap.fromTo(
           nodes,
-          { opacity: 0.16, yPercent: 18 },
+          { opacity: 0.14, yPercent: 22 },
           {
             opacity: 1,
             yPercent: 0,
-            stagger: 0.045,
+            stagger: 0.04,
             ease: "power3.out",
             scrollTrigger: {
               trigger: ref.current,
-              start: "top 82%",
-              end: "top 38%",
+              start: "top 84%",
+              end: "top 40%",
               scrub: 1,
             },
           }
@@ -840,243 +836,248 @@ export function EditorialDiagonalHeading({
   );
 
   return (
-    <div ref={ref} className={`w-full px-6 md:px-10 ${className}`}>
-      <div className="max-w-5xl mx-auto flex flex-col items-center">
-        <div className="relative inline-flex flex-col items-center">
-          <span
-            className="self-start -mb-2 sm:-mb-4 -ml-2 sm:-ml-10 text-sm sm:text-lg uppercase tracking-[0.04em]"
-            style={{ fontFamily: "var(--font-instrument-serif), serif", color: accentColor }}
-          >
-            {topLeftTag}
-          </span>
-
+    <div ref={ref} className={`w-full max-w-[1400px] mx-auto px-6 md:px-10 ${className}`}>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-current/12">
+        <div className="space-y-2">
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <span style={{ color: accentColor }}>{indexTag}</span>
+            <span className="opacity-35">/</span>
+            <span className="opacity-65">{accentNote}</span>
+          </div>
           <h2
             aria-label={headline}
-            className="italic uppercase font-normal text-[clamp(3.6rem,11vw,9.2rem)] leading-[0.88] tracking-[-0.045em] select-none"
+            className="italic uppercase font-normal text-[clamp(3rem,8.5vw,7.5rem)] leading-[0.88] tracking-[-0.04em] select-none"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
             <span aria-hidden="true">
               {chars.map((c, idx) => (
                 <span
                   key={`${c}-${idx}`}
-                  className="kova-diag-char inline-block will-change-transform"
+                  className="wfs-diag-char inline-block will-change-transform"
                 >
                   {c === " " ? "\u00A0" : c}
                 </span>
               ))}
             </span>
           </h2>
-
-          <span
-            className="self-end -mt-1 sm:-mt-2 -mr-2 sm:-mr-10 text-sm sm:text-lg uppercase tracking-[0.04em]"
-            style={{ fontFamily: "var(--font-instrument-serif), serif", color: accentColor }}
-          >
-            {bottomRightTag}
-          </span>
         </div>
-      </div>
 
-      {(leftMeta || subtitle || rightMeta) && (
-        <div className="mt-10 grid grid-cols-3 items-end gap-4 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] font-medium">
-          <span className="opacity-65 text-left">{leftMeta}</span>
-          <p className="opacity-65 text-center max-w-[34ch] mx-auto leading-[1.5]">
+        {subtitle && (
+          <p className="max-w-[34ch] text-[11px] sm:text-xs uppercase tracking-[0.09em] leading-[1.6] opacity-65 font-medium md:text-right">
             {subtitle}
           </p>
-          <span className="opacity-65 text-right">{rightMeta}</span>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
 
 // ============================================================================
-// EDITORIAL DATA (100% ORIGINAL STAGE 2 IDENTITY: KOVA STUDIO)
+// WAFASTARZ STUDIO DATA (100% ORIGINAL SPATIAL OPTICS & ARCHITECTURAL CONCEPT)
 // ============================================================================
 
-const HERO_MARQUEE_COLS = {
-  outerLeft: [
-    "/art/wonjyou/img-3.jpg",
-    "/art/wonjyou/img-1.jpg",
-    "/art/henri/img14.jpg",
-    "/art/sticky-cards/card_1.jpg",
-  ],
-  innerLeft: [
-    "/art/wonjyou/img-5.jpg",
-    "/art/wonjyou/img-7.jpg",
-    "/art/henri/img10.jpg",
-    "/art/wonjyou/img-11.jpg",
-  ],
-  innerRight: [
-    "/art/henri/img3.jpg",
-    "/art/wonjyou/img-8.jpg",
-    "/art/sticky-cards/card_3.jpg",
-    "/art/henri/img12.jpg",
-  ],
-  outerRight: [
-    "/art/kova/editorial-crimson.jpg",
-    "/art/wonjyou/img-10.jpg",
-    "/art/kova/showreel-coupe.jpg",
-    "/art/wonjyou/img-12.jpg",
-  ],
-};
-
-const WHY_PILLARS = [
-  { label: "FASTER", image: "/art/henri/img3.jpg", offset: false },
-  { label: "HUMAN", image: "/art/kova/editorial-crimson.jpg", offset: true },
-  { label: "BRAND ASSET", image: "/art/wonjyou/img-7.jpg", offset: false },
+const HERO_SPECIMENS = [
+  { label: "01 // PRISM STUDY", image: "/art/hero-07.webp" },
+  { label: "02 // MÖBIUS LOOP", image: "/art/hero-01.webp" },
+  { label: "03 // BRASS PENDULUM", image: "/art/hero-05.webp" },
+  { label: "04 // TITANIUM SPIRAL", image: "/art/hero-08.webp" },
+  { label: "05 // SILK ARCHWAY", image: "/art/hero-04.webp" },
 ];
 
-const SERVICES_DATA = [
+const STUDIO_PILLARS = [
   {
-    title: "FASHION CAMPAIGNS",
-    tag: "01 / EDITORIAL",
-    image: "/art/kova/editorial-crimson.jpg",
-    column: "left" as const,
+    index: "01",
+    label: "OPTICAL",
+    hoverLabel: "WEBGL2 SHADERS",
+    detail: "REAL-TIME SPECTRAL REFRACTION",
+    image: "/art/hero-07.webp",
+    hoverImage: "/art/hero-02.webp",
   },
   {
-    title: "SOCIAL SYSTEMS",
-    tag: "02 / VELOCITY",
-    image: "/art/wonjyou/img-3.jpg",
-    column: "right" as const,
+    index: "02",
+    label: "KINETIC",
+    hoverLabel: "60FPS PHYSICS",
+    detail: "INERTIAL SCROLL CHOREOGRAPHY",
+    image: "/art/hero-05.webp",
+    hoverImage: "/art/hero-01.webp",
   },
   {
-    title: "PRODUCT VISUALS",
-    tag: "03 / OBJECTS",
-    image: "/art/wonjyou/img-1.jpg",
-    column: "left" as const,
+    index: "03",
+    label: "SPATIAL",
+    hoverLabel: "BESPOKE SYSTEMS",
+    detail: "ARCHITECTURAL COMPONENT CRAFT",
+    image: "/art/hero-08.webp",
+    hoverImage: "/art/hero-04.webp",
+  },
+];
+
+const CAPABILITIES_DATA = [
+  {
+    index: "01",
+    title: "OPTICAL SYSTEMS",
+    subtitle: "CUSTOM GLSL SHADERS, REFRACTION LENSES & REAL-TIME LIGHTING",
+    image: "/art/hero-07.webp",
+    span: "lg:col-span-7 aspect-[16/11]",
   },
   {
-    title: "AI MOTION & FILM",
-    tag: "04 / CINEMA",
-    image: "/art/wonjyou/img-5.jpg",
-    column: "right" as const,
+    index: "02",
+    title: "KINETIC OBJECTS",
+    subtitle: "PHYSICAL MOTION DESIGN & TACTILE MICRO-INTERACTIONS",
+    image: "/art/hero-01.webp",
+    span: "lg:col-span-5 aspect-[4/5]",
+  },
+  {
+    index: "03",
+    title: "SPATIAL INTERFACES",
+    subtitle: "FLAGSHIP WEB ARCHITECTURE & EDITORIAL DESIGN SYSTEMS",
+    image: "/art/hero-05.webp",
+    span: "lg:col-span-5 aspect-[4/5]",
+  },
+  {
+    index: "04",
+    title: "MOVING EXHIBITIONS",
+    subtitle: "CINEMATIC LAUNCH EXPERIENCES & INTERACTIVE ARCHIVES",
+    image: "/art/hero-04.webp",
+    span: "lg:col-span-7 aspect-[16/11]",
   },
 ];
 
 const PARTNER_SPECIMENS = [
-  { name: "NORVA LAB", glyph: "◇" },
-  { name: "AETHERIA", glyph: "✳" },
-  { name: "KINETA", glyph: "◈" },
-  { name: "SOLUM CO.", glyph: "❖" },
-  { name: "VELOR STUDIO", glyph: "✦" },
-  { name: "MONOLITH", glyph: "▣" },
+  { name: "NORVA ARCH", glyph: "◇" },
+  { name: "SOLARIS OPTICS", glyph: "✳" },
+  { name: "KINETA LAB", glyph: "◈" },
+  { name: "MONOLITH", glyph: "❖" },
+  { name: "AETHERIA", glyph: "✦" },
+  { name: "VELOR STUDIO", glyph: "▣" },
 ];
 
-const PORTFOLIO_SLIDES = [
+const EXHIBITION_SLIDES = [
   {
-    title: "SOLARIS ATELIER",
-    date: "MAR 14, 2026",
-    discipline: "SHORT FORM FILMS",
-    client: "SOLARIS MILAN",
-    image: "/art/kova/showreel-coupe.jpg",
-    reelImage: "/art/wonjyou/img-3.jpg",
-    glyph: "◈",
+    index: "01 / 04",
+    title: "MONOLITH PAVILION",
+    year: "2026",
+    discipline: "SPATIAL WEB EXPERIENCE",
+    client: "NORVA ARCHITECTURE",
+    summary: "Interactive concrete geometry archive with real-time daylight scrubbing.",
+    image: "/art/sticky-cards/card_1.jpg",
+    previewImage: "/art/hero-02.webp",
   },
   {
-    title: "VERMILION HOUSE",
-    date: "FEB 09, 2026",
-    discipline: "CAMPAIGN DIRECTION",
-    client: "VERMILION KYOTO",
-    image: "/art/kova/editorial-crimson.jpg",
-    reelImage: "/art/wonjyou/img-1.jpg",
-    glyph: "✳",
+    index: "02 / 04",
+    title: "TITANIUM RESONANCE",
+    year: "2026",
+    discipline: "OPTICAL SHADER LAUNCH",
+    client: "SOLARIS ACOUSTICS",
+    summary: "Anodized spectral reflections driven by cursor inertia and WebGL2 FBOs.",
+    image: "/art/hero-08.webp",
+    previewImage: "/art/hero-07.webp",
   },
   {
-    title: "ATELIER NORVA",
-    date: "JAN 22, 2026",
-    discipline: "SPATIAL LOOKBOOK",
-    client: "NORVA ZURICH",
-    image: "/art/wonjyou/img-5.jpg",
-    reelImage: "/art/sticky-cards/card_2.jpg",
-    glyph: "❖",
+    index: "03 / 04",
+    title: "GALLERY TWELVE",
+    year: "2025",
+    discipline: "DIGITAL EXHIBITION",
+    client: "AETHERIA MUSEUM",
+    summary: "Prismatic glass curation system unifying 3D physics with editorial typography.",
+    image: "/art/hero-07.webp",
+    previewImage: "/art/hero-01.webp",
   },
   {
-    title: "MONOLITH ARCHIVE",
-    date: "DEC 18, 2025",
-    discipline: "GENERATIVE IDENTITY",
-    client: "MONOLITH SEOUL",
-    image: "/art/wonjyou/img-8.jpg",
-    reelImage: "/art/henri/img14.jpg",
-    glyph: "◇",
+    index: "04 / 04",
+    title: "TRAVERTINE SILK",
+    year: "2025",
+    discipline: "INTERACTIVE FILM & IDENTITY",
+    client: "MONOLITH MILAN",
+    summary: "Cloth dynamics and architectural framing crafted for seasonal campaign release.",
+    image: "/art/hero-04.webp",
+    previewImage: "/art/hero-05.webp",
   },
 ];
 
-const REVIEWS_DATA = [
+const VOICES_DATA = [
   {
-    resultHighlight: "Delivered 120+",
-    resultRest: "campaign assets in record time.",
-    stat: "3X",
-    statLabel: "FASTER LAUNCH",
-    quoteHighlight: "Remarkable visual craft",
-    quoteRest: "delivered with cinematic consistency.",
-    author: "CLARA VANDERBILT",
-    role: "CREATIVE DIRECTOR, NORVA",
-    avatar: "/art/wonjyou/img-7.jpg",
-    visual: "/art/kova/editorial-crimson.jpg",
-  },
-  {
-    resultHighlight: "Reduced 60%",
-    resultRest: "studio production overhead overall.",
-    stat: "60%",
-    statLabel: "FASTER PRODUCTION",
-    quoteHighlight: "Every single frame",
-    quoteRest: "felt art-directed on medium format.",
-    author: "KENJI TAKAHASHI",
-    role: "BRAND LEAD, VERMILION",
+    stat: "3.4×",
+    statLabel: "LONGER SESSION DWELL",
+    outcomeLead: "Elevated our flagship launch",
+    outcomeRest: "into a tactile digital landmark.",
+    quoteLead: "Every interaction felt weighted",
+    quoteRest: "like milled brass and optical glass.",
+    author: "ARIF PRATAMA",
+    role: "PRINCIPAL, NORVA ARCH",
     avatar: "/art/wonjyou/img-3.jpg",
-    visual: "/art/kova/hero-portrait.jpg",
+    visual: "/art/hero-01.webp",
   },
   {
-    resultHighlight: "Scaled 4.2X",
-    resultRest: "seasonal visual output globally.",
-    stat: "4.2X",
-    statLabel: "CAMPAIGN REACH",
-    quoteHighlight: "Our flagship lookbook",
-    quoteRest: "went from brief to launch in six days.",
-    author: "ELENA ROSTOVA",
-    role: "VP BRAND, SOLARIS",
-    avatar: "/art/kova/hero-portrait.jpg",
-    visual: "/art/wonjyou/img-5.jpg",
+    stat: "58%",
+    statLabel: "FASTER DESIGN-TO-CODE",
+    outcomeLead: "Unified shader craft",
+    outcomeRest: "with clean production React code.",
+    quoteLead: "Zero compromises between art",
+    quoteRest: "direction and 60fps engineering.",
+    author: "YUKI SATO",
+    role: "HEAD OF DESIGN, MONOLITH",
+    avatar: "/art/wonjyou/img-7.jpg",
+    visual: "/art/hero-05.webp",
+  },
+  {
+    stat: "99.9",
+    statLabel: "LIGHTHOUSE & FPS SCORE",
+    outcomeLead: "Delivered an exhibition",
+    outcomeRest: "that ran smoothly on every device.",
+    quoteLead: "Wafastarz Studio turned",
+    quoteRest: "our archive into a living sculpture.",
+    author: "SOPHIE KELLER",
+    role: "PARTNER, AETHERIA",
+    avatar: "/art/wonjyou/slide-2.jpg",
+    visual: "/art/hero-08.webp",
   },
 ];
 
-const PROCESS_STEPS = [
+const METHOD_STEPS = [
   {
-    title: "DISCOVERY",
-    tag: "VISION",
-    summary: "ALIGN ON BRAND CODES, MOOD, AND CAMPAIGN GOALS.",
+    num: "01",
+    title: "AUDIT",
+    tag: "FOUNDATION",
+    summary: "DECONSTRUCT BRAND CODES, SPATIAL GOALS & MOTION VOCABULARY.",
+    deliverable: "THESIS DECK",
   },
   {
-    title: "DIRECTION",
-    tag: "STRATEGY",
-    summary: "CRAFT ART DIRECTION, LIGHTING BIBLE, AND VISUAL SYSTEMS.",
+    num: "02",
+    title: "ARCHITECTURE",
+    tag: "SYSTEMS",
+    summary: "CHOREOGRAPH LAYOUT GRIDS, TYPOGRAPHY CONTRAST & SHADER SPECS.",
+    deliverable: "PROTOTYPE",
   },
   {
-    title: "CREATION",
+    num: "03",
+    title: "ENGINEERING",
     tag: "PRODUCTION",
-    summary: "HYBRID HUMAN ART DIRECTION + GENERATIVE VISUAL CRAFT.",
+    summary: "BUILD 60FPS WEBGL2, GSAP SCROLLTRIGGERS & ACCESSIBLE REACT CODE.",
+    deliverable: "LIVE BUILD",
   },
   {
-    title: "HANDOFF",
-    tag: "DELIVERY",
-    summary: "COLOR-GRADED STILLS AND MOTION FOR EVERY CHANNEL.",
+    num: "04",
+    title: "LAUNCH",
+    tag: "HANDOFF",
+    summary: "PERFORMANCE TUNING, REDUCED-MOTION QA & LONG-TERM COMPONENT KIT.",
+    deliverable: "DEPLOYED",
   },
 ];
 
-const FILMSTRIP_IMAGES = [
-  "/art/kova/editorial-crimson.jpg",
-  "/art/henri/img4.jpg",
-  "/art/kova/hero-portrait.jpg",
-  "/art/wonjyou/img-8.jpg",
-  "/art/kova/showreel-coupe.jpg",
+const GALLERY_STRIP = [
+  { src: "/art/hero-01.webp", caption: "01 / MÖBIUS" },
+  { src: "/art/hero-02.webp", caption: "02 / FLUTED PRISM" },
+  { src: "/art/hero-04.webp", caption: "03 / TRAVERTINE SILK" },
+  { src: "/art/hero-05.webp", caption: "04 / BRASS OSCILLATOR" },
+  { src: "/art/hero-08.webp", caption: "05 / TITANIUM DISC" },
 ];
 
 // ============================================================================
-// SECTION 0: StudioPreloader (Signal Vermilion Opening Curtain)
+// SECTION 0: StudioPreloader (Burnt-Copper Opening Curtain)
 // ============================================================================
 
 export function StudioPreloader({
-  phrase = "HUMAN X AI",
+  phrase = "WAFASTARZ STUDIO",
   onComplete,
 }: {
   phrase?: string;
@@ -1096,7 +1097,7 @@ export function StudioPreloader({
         }
       }
 
-      const chars = curtainRef.current?.querySelectorAll(".kova-pre-char");
+      const chars = curtainRef.current?.querySelectorAll(".wfs-pre-char");
       const tl = gsap.timeline({
         onComplete: () => {
           setDone(true);
@@ -1111,27 +1112,27 @@ export function StudioPreloader({
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.55,
-            stagger: 0.045,
+            duration: 0.5,
+            stagger: 0.035,
             ease: "power4.out",
           }
         )
           .to(chars, {
-            yPercent: -80,
+            yPercent: -85,
             opacity: 0,
             duration: 0.35,
-            stagger: 0.02,
+            stagger: 0.015,
             ease: "power3.in",
-            delay: 0.35,
+            delay: 0.3,
           })
           .to(
             curtainRef.current,
             {
               yPercent: -100,
-              duration: 0.85,
+              duration: 0.8,
               ease: "power4.inOut",
             },
-            "-=0.15"
+            "-=0.12"
           );
       }
     },
@@ -1144,14 +1145,14 @@ export function StudioPreloader({
     <div
       ref={curtainRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-end pb-16 bg-[#E9281F] text-[#FFFCFB] pointer-events-none select-none"
+      className="fixed inset-0 z-[70] flex flex-col items-center justify-end pb-16 bg-[#C84B24] text-[#F6F3EC] pointer-events-none select-none"
     >
       <div
-        className="flex items-baseline gap-[0.06em] text-2xl sm:text-4xl uppercase tracking-[0.04em] overflow-hidden py-2"
+        className="flex items-baseline gap-[0.05em] text-2xl sm:text-4xl italic uppercase tracking-[0.03em] overflow-hidden py-2"
         style={{ fontFamily: "var(--font-instrument-serif), serif" }}
       >
         {Array.from(phrase).map((ch, idx) => (
-          <span key={`${ch}-${idx}`} className="kova-pre-char inline-block">
+          <span key={`${ch}-${idx}`} className="wfs-pre-char inline-block">
             {ch === " " ? "\u00A0" : ch}
           </span>
         ))}
@@ -1161,11 +1162,11 @@ export function StudioPreloader({
 }
 
 // ============================================================================
-// SECTION 1: FloatingPillNav (Live Light/Dark Toggle + Morphing Menu Card)
+// SECTION 1: FloatingPillNav (Fixed Pill + Polarity Toggle + Roll-Up Menu Links)
 // ============================================================================
 
 export function FloatingPillNav({
-  brandName = "KOVA STUDIO",
+  brandName = "WAFASTARZ STUDIO",
   colorMode,
   onToggleColorMode,
   onNavigate,
@@ -1178,12 +1179,13 @@ export function FloatingPillNav({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "HOME", href: "#kova-hero" },
-    { label: "SERVICES", href: "#kova-services" },
-    { label: "PROJECTS", href: "#kova-portfolio" },
-    { label: "REVIEWS", href: "#kova-reviews" },
-    { label: "PROCESS", href: "#kova-process" },
-    { label: "CONTACT", href: "#kova-contact" },
+    { label: "INDEX", href: "#wfs-hero" },
+    { label: "THESIS", href: "#wfs-thesis" },
+    { label: "CAPABILITIES", href: "#wfs-capabilities" },
+    { label: "EXHIBITIONS", href: "#wfs-exhibitions" },
+    { label: "VOICES", href: "#wfs-voices" },
+    { label: "METHOD", href: "#wfs-method" },
+    { label: "INQUIRE", href: "#wfs-contact" },
   ];
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -1197,35 +1199,35 @@ export function FloatingPillNav({
     }
   };
 
-  // In light page mode, the pill is obsidian #121212; in dark page mode, it inverts cleanly to #FFFCFB
   const isDarkPage = colorMode === "dark";
-  const pillBg = isDarkPage ? "bg-[#FFFCFB] text-[#121212]" : "bg-[#121212] text-[#FFFCFB]";
+  const pillBg = isDarkPage
+    ? "bg-[#F6F3EC]/95 text-[#111110] border border-black/10"
+    : "bg-[#111110]/95 text-[#F6F3EC] border border-white/10";
   const toggleBg = isDarkPage
-    ? "bg-[#121212]/12 hover:bg-[#121212]/20 text-[#121212]"
-    : "bg-[#FFFCFB]/15 hover:bg-[#FFFCFB]/25 text-[#FFFCFB]";
+    ? "bg-[#111110]/10 hover:bg-[#111110]/20 text-[#111110]"
+    : "bg-[#F6F3EC]/12 hover:bg-[#F6F3EC]/22 text-[#F6F3EC]";
 
   return (
     <header className="fixed top-5 inset-x-0 z-50 w-full flex justify-center px-4 pointer-events-none">
       <div
-        className={`pointer-events-auto relative w-full max-w-[330px] shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${pillBg} ${
+        className={`pointer-events-auto relative w-full max-w-[360px] backdrop-blur-md shadow-2xl transition-[border-radius,background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${pillBg} ${
           menuOpen ? "rounded-[28px]" : "rounded-full"
         }`}
       >
-        {/* Top Pill Bar */}
         <div className="flex items-center justify-between p-1.5 pl-2 pr-2">
           <button
             type="button"
             onClick={onToggleColorMode}
             aria-label={isDarkPage ? "Switch to light mode" : "Switch to dark mode"}
-            className={`h-10 w-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${toggleBg}`}
+            className={`h-10 w-10 rounded-full flex items-center justify-center transition-transform active:scale-95 cursor-pointer ${toggleBg}`}
           >
             {isDarkPage ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
           <a
-            href="#kova-hero"
-            onClick={(e) => handleLinkClick(e, "#kova-hero")}
-            className="italic uppercase text-xl sm:text-[22px] tracking-[-0.02em] px-4 select-none"
+            href="#wfs-hero"
+            onClick={(e) => handleLinkClick(e, "#wfs-hero")}
+            className="italic uppercase text-lg sm:text-[21px] tracking-[-0.02em] px-3 select-none whitespace-nowrap"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
             {brandName}
@@ -1236,13 +1238,12 @@ export function FloatingPillNav({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="h-10 w-10 rounded-full bg-[#E9281F] hover:bg-[#d1221a] text-[#FFFCFB] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
+            className="h-10 w-10 rounded-full bg-[#C84B24] hover:bg-[#b2401c] text-[#F6F3EC] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
 
-        {/* Morphing Editorial Menu Body */}
         <div
           className={`grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
@@ -1253,34 +1254,43 @@ export function FloatingPillNav({
               aria-label="Primary studio navigation"
               className="px-6 pt-5 pb-7 flex flex-col items-center text-center"
             >
-              <span className="text-[10px] uppercase tracking-[0.16em] opacity-45 mb-3 font-medium">
-                NAVIGATION
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-45 mb-3">
+                DIRECTORY
               </span>
 
-              <ul className="space-y-1">
+              <ul className="space-y-1.5">
                 {navItems.map((item) => (
                   <li key={item.href}>
+                    {/* Dual-layer vertical roll-up link hover */}
                     <a
                       href={item.href}
                       onClick={(e) => handleLinkClick(e, item.href)}
-                      className="block text-2xl sm:text-[26px] leading-[1.2] tracking-[-0.01em] hover:text-[#E9281F] transition-colors"
+                      className="group relative block h-[32px] overflow-hidden text-2xl leading-[32px] tracking-[-0.01em]"
                       style={{ fontFamily: "var(--font-instrument-serif), serif" }}
                     >
-                      {item.label}
+                      <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="block italic text-[#C84B24] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                      >
+                        {item.label}
+                      </span>
                     </a>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-7 pt-5 border-t border-current/10 w-full flex flex-col items-center gap-2">
-                <span className="text-[10px] uppercase tracking-[0.16em] opacity-45 font-medium">
-                  INQUIRIES
+              <div className="mt-6 pt-5 border-t border-current/12 w-full flex flex-col items-center gap-1.5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-45">
+                  DIRECT STUDIO LINE
                 </span>
                 <a
-                  href="mailto:hello@kova.studio"
-                  className="text-[11px] uppercase tracking-[0.1em] opacity-75 hover:opacity-100 hover:text-[#E9281F] transition-colors"
+                  href="mailto:hello@wafastarz.site"
+                  className="font-mono text-[11px] uppercase tracking-[0.1em] opacity-75 hover:opacity-100 hover:text-[#C84B24] transition-colors"
                 >
-                  HELLO@KOVA.STUDIO
+                  HELLO@WAFASTARZ.SITE
                 </a>
               </div>
             </nav>
@@ -1292,43 +1302,57 @@ export function FloatingPillNav({
 }
 
 // ============================================================================
-// SECTION 2: HeroChromaticStudio (Steel-Blue WebGL2 Hero + 4 Vertical Marquees)
+// SECTION 2: HeroChromaticStudio (Re-Architected Asymmetric Split-Stage Hero)
 // ============================================================================
 
 export function HeroChromaticStudio({
-  brandName = "KOVA STUDIO",
-  mouseStrength = 200,
+  brandName = "WAFASTARZ STUDIO",
+  mouseStrength = 220,
 }: {
   brandName?: string;
   mouseStrength?: number;
 }) {
   const heroRef = useRef<HTMLElement>(null);
+  const [lensMode, setLensMode] = useState<0 | 2>(0);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
-          ".kova-hero-reveal",
-          { yPercent: 28, opacity: 0 },
+          ".wfs-hero-enter",
+          { yPercent: 26, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 1.05,
-            stagger: 0.1,
+            duration: 1.0,
+            stagger: 0.09,
             ease: "power4.out",
-            delay: 0.15,
+            delay: 0.1,
           }
         );
 
-        gsap.to(".kova-hero-portrait-wrap", {
-          yPercent: 10,
+        // Differential Hero Parallax: optical lens lags (0.88x) while typographic stage rises (1.08x)
+        gsap.to(".wfs-hero-lens-parallax", {
+          yPercent: 12,
+          scale: 1.05,
           ease: "none",
           scrollTrigger: {
             trigger: heroRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: 1.2,
+            scrub: 1.1,
+          },
+        });
+
+        gsap.to(".wfs-hero-type-parallax", {
+          yPercent: -10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1.1,
           },
         });
       });
@@ -1338,99 +1362,151 @@ export function HeroChromaticStudio({
 
   return (
     <section
-      id="kova-hero"
+      id="wfs-hero"
       ref={heroRef}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#4A6E8A] text-[#FFFCFB] flex flex-col justify-end"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#111110] text-[#F6F3EC] grid grid-cols-1 lg:grid-cols-12"
     >
-      {/* Left Floating Vertical Marquee Strips (Opposite Directions) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden md:flex absolute inset-y-0 left-3 lg:left-6 z-10 gap-3 items-start overflow-hidden"
-      >
-        <div className="w-[96px] lg:w-[116px] flex flex-col gap-20 kova-vmarquee-up">
-          {[...HERO_MARQUEE_COLS.outerLeft, ...HERO_MARQUEE_COLS.outerLeft].map((src, i) => (
-            <div key={`ol-${i}`} className="w-full aspect-[4/5] overflow-hidden shadow-lg bg-black/20">
-              <img src={src} alt="" className="w-full h-full object-cover" loading="eager" />
-            </div>
-          ))}
+      {/* Left 7 Columns: Architectural Editorial Stage */}
+      <div className="wfs-hero-type-parallax relative z-10 lg:col-span-7 flex flex-col justify-between px-6 sm:px-10 lg:px-14 pt-28 pb-8 border-b lg:border-b-0 lg:border-r border-white/10">
+        {/* Top Studio Telemetry Row */}
+        <div className="wfs-hero-enter flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#F6F3EC]/60">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C84B24]" />
+            <span>{brandName} // EDITION 2026</span>
+          </span>
+          <span>JAKARTA &bull; TOKYO &bull; ZURICH</span>
         </div>
-        <div className="w-[82px] lg:w-[98px] flex flex-col gap-24 mt-32 kova-vmarquee-down">
-          {[...HERO_MARQUEE_COLS.innerLeft, ...HERO_MARQUEE_COLS.innerLeft].map((src, i) => (
-            <div key={`il-${i}`} className="w-full aspect-[4/5] overflow-hidden shadow-lg bg-black/20">
-              <img src={src} alt="" className="w-full h-full object-cover" loading="eager" />
+
+        {/* Center Monumental Left-Aligned Display Lockup */}
+        <div className="my-12 lg:my-auto py-4 space-y-6">
+          <p className="wfs-hero-enter font-mono text-[11px] uppercase tracking-[0.18em] text-[#E05A2B]">
+            [ 00 // SPATIAL OPTICS &amp; KINETIC INTERFACES ]
+          </p>
+
+          <h1
+            className="wfs-hero-enter font-normal uppercase text-[clamp(3.3rem,7.8vw,7.4rem)] leading-[0.88] tracking-[-0.04em]"
+            style={{ fontFamily: "var(--font-instrument-serif), serif" }}
+          >
+            <span className="block italic">SCULPTING</span>
+            <span className="block">LIGHT &amp;</span>
+            <span className="block italic text-[#E05A2B]">MOTION.</span>
+          </h1>
+
+          <div className="wfs-hero-enter pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-6 max-w-2xl">
+            <p className="max-w-[38ch] text-xs sm:text-[13px] leading-[1.65] text-[#F6F3EC]/72">
+              An independent digital practice uniting real-time WebGL2 refraction shaders, tactile GSAP physics, and architectural design systems for ambitious brands.
+            </p>
+
+            {/* Dual-layer roll-up CTA pill */}
+            <a
+              href="#wfs-exhibitions"
+              className="group inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-[#F6F3EC] hover:bg-[#C84B24] text-[#111110] hover:text-[#F6F3EC] px-6 text-xs font-mono uppercase tracking-[0.12em] font-semibold transition-colors duration-300 active:scale-[0.97]"
+            >
+              <span className="relative h-4 overflow-hidden block">
+                <span className="block leading-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+                  EXPLORE ARCHIVE
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="block leading-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                >
+                  EXPLORE ARCHIVE
+                </span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Horizontal Architectural Specimen Filmstrip */}
+        <div className="wfs-hero-enter pt-6 border-t border-white/10">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-[#F6F3EC]/50 mb-3">
+            <span>RECENT OPTICAL STUDIES</span>
+            <span>HOVER RIGHT APERTURE TO REFRACT</span>
+          </div>
+          <div className="overflow-hidden">
+            <div className="flex items-center gap-3 w-max wfs-hmarquee-slow">
+              {[...HERO_SPECIMENS, ...HERO_SPECIMENS].map((spec, idx) => (
+                <div
+                  key={`${spec.label}-${idx}`}
+                  className="group relative w-[148px] h-[82px] overflow-hidden border border-white/12 bg-neutral-900 shrink-0"
+                >
+                  <img
+                    src={spec.image}
+                    alt={spec.label}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    loading="eager"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2 py-1 font-mono text-[8px] tracking-[0.12em] text-white/85">
+                    {spec.label}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
-      {/* Right Floating Vertical Marquee Strips (Opposite Directions) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden md:flex absolute inset-y-0 right-3 lg:right-6 z-10 gap-3 items-start overflow-hidden"
-      >
-        <div className="w-[82px] lg:w-[98px] flex flex-col gap-24 mt-20 kova-vmarquee-down">
-          {[...HERO_MARQUEE_COLS.innerRight, ...HERO_MARQUEE_COLS.innerRight].map((src, i) => (
-            <div key={`ir-${i}`} className="w-full aspect-[4/5] overflow-hidden shadow-lg bg-black/20">
-              <img src={src} alt="" className="w-full h-full object-cover" loading="eager" />
-            </div>
-          ))}
+      {/* Right 5 Columns: Full-Height Interactive WebGL2 Refracting Aperture */}
+      <div className="relative lg:col-span-5 min-h-[62svh] lg:min-h-[100svh] overflow-hidden bg-[#1A1917]">
+        <div className="wfs-hero-lens-parallax absolute inset-0">
+          <WebGLChromaticLens
+            src="/art/hero-02.webp"
+            alt="Fluted optical glass and limestone architectural prism"
+            mode={lensMode}
+            radius={lensMode === 0 ? 12 : 0}
+            size={1.6}
+            mouseStrength={mouseStrength}
+            mouseSize={0.55}
+            definition={0.03}
+            edge={1.6}
+            falloff={2.6}
+            swirl={2.8}
+            strength={120}
+            dispersion={0.32}
+            animate={true}
+            objectPosition="center center"
+            className="w-full h-full"
+          />
         </div>
-        <div className="w-[96px] lg:w-[116px] flex flex-col gap-20 kova-vmarquee-up">
-          {[...HERO_MARQUEE_COLS.outerRight, ...HERO_MARQUEE_COLS.outerRight].map((src, i) => (
-            <div key={`or-${i}`} className="w-full aspect-[4/5] overflow-hidden shadow-lg bg-black/20">
-              <img src={src} alt="" className="w-full h-full object-cover" loading="eager" />
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Centerpiece WebGL2 Curled-Glass + Cursor Spectral Chromatic Aberration Portrait */}
-      <div className="kova-hero-portrait-wrap absolute inset-0 flex items-center justify-center">
-        <WebGLChromaticLens
-          src="/art/kova/hero-portrait.jpg"
-          alt={`${brandName} centerpiece editorial portrait`}
-          mode={0}
-          radius={0}
-          size={2}
-          mouseStrength={mouseStrength}
-          mouseSize={0.52}
-          definition={0.03}
-          animate={true}
-          objectPosition="center 20%"
-          className="w-full h-full"
-        />
-        {/* Subtle bottom readability scrim */}
+        {/* Subtle top/bottom vignette for interactive HUD clarity */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-black/35 via-black/10 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/65 to-transparent"
         />
-      </div>
 
-      {/* Foreground Editorial Lockup */}
-      <div className="relative z-20 w-full px-6 pb-8 sm:pb-12 pt-36 text-center pointer-events-none">
-        <p
-          className="kova-hero-reveal text-base sm:text-xl uppercase tracking-[0.06em] mb-2"
-          style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-        >
-          HUMAN X AI
-        </p>
+        {/* Interactive Optical Lens Mode Switcher */}
+        <div className="absolute bottom-6 inset-x-6 z-20 flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F3EC]">
+            <Sparkles className="h-3 w-3 text-[#E05A2B]" />
+            <span>WEBGL2 34-TAP PRISM</span>
+          </div>
 
-        <h1
-          className="kova-hero-reveal italic uppercase font-normal text-[clamp(3.3rem,10.2vw,8.6rem)] leading-[0.88] tracking-[-0.04em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.18)]"
-          style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-        >
-          <span className="block">GENERATIVE</span>
-          <span className="block">CREATIVE STUDIO</span>
-        </h1>
-
-        <p className="kova-hero-reveal mt-5 mx-auto max-w-[36ch] text-[10px] sm:text-xs uppercase tracking-[0.11em] leading-[1.55] font-medium text-[#FFFCFB]/92">
-          CREATIVE STUDIO MERGING HUMAN ART DIRECTION WITH GENERATIVE IMAGERY, VIDEO, AND MOTION.
-        </p>
-
-        <div className="mt-6 flex items-center justify-between text-[10px] uppercase tracking-[0.14em] font-medium text-[#FFFCFB]/80">
-          <span>VISUAL STORIES</span>
-          <span className="hidden sm:inline">MOVE CURSOR TO REFRACT</span>
-          <span>KYOTO / ZURICH</span>
+          <div className="inline-flex items-center rounded-full bg-black/60 backdrop-blur-md border border-white/15 p-1 font-mono text-[10px] uppercase tracking-[0.12em]">
+            <button
+              type="button"
+              onClick={() => setLensMode(0)}
+              className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                lensMode === 0
+                  ? "bg-[#C84B24] text-[#F6F3EC]"
+                  : "text-[#F6F3EC]/70 hover:text-white"
+              }`}
+            >
+              RADIAL
+            </button>
+            <button
+              type="button"
+              onClick={() => setLensMode(2)}
+              className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                lensMode === 2
+                  ? "bg-[#C84B24] text-[#F6F3EC]"
+                  : "text-[#F6F3EC]/70 hover:text-white"
+              }`}
+            >
+              CURLED GLASS
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1438,11 +1514,11 @@ export function HeroChromaticStudio({
 }
 
 // ============================================================================
-// SECTION 3: SectionWhyManifesto (Scrubbed Statement + 3 Staggered Split Cards)
+// SECTION 3: SectionWhyManifesto (Asymmetric Thesis + 3D RotateX Hover Flip Cards)
 // ============================================================================
 
 export function SectionWhyManifesto({
-  brandName = "KOVA STUDIO",
+  brandName = "WAFASTARZ STUDIO",
 }: {
   brandName?: string;
 }) {
@@ -1453,10 +1529,10 @@ export function SectionWhyManifesto({
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
-          ".kova-pillar-center",
-          { y: 40 },
+          ".wfs-pillar-mid",
+          { y: 36 },
           {
-            y: -28,
+            y: -24,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -1472,48 +1548,98 @@ export function SectionWhyManifesto({
   );
 
   return (
-    <section ref={sectionRef} className="w-full py-28 sm:py-40">
-      <ScrubbedSerifStatement
-        eyebrow={`WHY ${brandName}`}
-        leadSentence="Skip traditional photoshoots."
-        revealSentence="Premium product visuals delivered in days for modern brands."
-        caption="CREATING SCALABLE VISUAL SYSTEMS THAT REDUCE PRODUCTION COSTS AND ACCELERATE CAMPAIGNS."
-      />
+    <section id="wfs-thesis" ref={sectionRef} className="relative z-10 w-full py-24 sm:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-9">
+            <ScrubbedSerifStatement
+              eyebrow={`01 // ${brandName} THESIS`}
+              leadSentence="Beyond flat templates."
+              revealSentence="We engineer optical depth, tactile motion physics, and editorial web systems built to endure."
+              align="left"
+            />
+          </div>
+          <div className="lg:col-span-3 lg:text-right space-y-2 pb-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C84B24]">
+              STUDIO METRIC
+            </p>
+            <p className="text-xs uppercase tracking-[0.08em] leading-[1.6] opacity-65 font-medium">
+              EVERY PIXEL IS BACKED BY GENUINE WEBGL2 SHADERS, GSAP INERTIA &amp; ZERO-SLOP ACCESSIBILITY.
+            </p>
+          </div>
+        </div>
 
-      {/* 3 Staggered Split Benefit Cards */}
-      <div className="mt-20 sm:mt-28 max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-        {WHY_PILLARS.map((pillar) => (
-          <article
-            key={pillar.label}
-            className={`group grid grid-cols-2 overflow-hidden bg-[#121212] text-[#FFFCFB] shadow-xl ${
-              pillar.offset ? "kova-pillar-center md:-mt-10" : ""
-            }`}
-          >
-            <div className="aspect-[4/5] overflow-hidden bg-neutral-900">
-              <img
-                src={pillar.image}
-                alt={pillar.label}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-            <div className="flex items-center justify-center p-4 sm:p-6 text-center">
-              <span
-                className="text-xl sm:text-2xl uppercase tracking-[0.02em]"
-                style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-              >
-                {pillar.label}
-              </span>
-            </div>
-          </article>
-        ))}
+        {/* 3 Interactive Split Pillar Cards with Real 3D rotateX Fold-In + Image/Title Hover Swap */}
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          {STUDIO_PILLARS.map((pillar, idx) => (
+            <article
+              key={pillar.label}
+              className={`group relative grid grid-cols-12 overflow-hidden bg-[#141413] text-[#F6F3EC] border border-current/10 shadow-xl ${
+                idx === 1 ? "wfs-pillar-mid md:mt-10" : ""
+              }`}
+              style={{ perspective: "900px" }}
+            >
+              {/* Left 5 Cols: Cross-Fading Hover Photography */}
+              <div className="col-span-5 relative aspect-[3/4] overflow-hidden bg-neutral-900">
+                <img
+                  src={pillar.image}
+                  alt={pillar.label}
+                  className="w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:opacity-0"
+                  loading="lazy"
+                />
+                <img
+                  src={pillar.hoverImage}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:scale-100"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Right 7 Cols: 3D RotateX Copper Hover Fold-In + Roll-Up Title Swap */}
+              <div className="col-span-7 relative flex flex-col justify-between p-5 sm:p-6 overflow-hidden">
+                {/* 3D Fold-In Accent Plane (rotateX 90deg -> 0deg on hover) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[#C84B24] origin-bottom transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:rotateX(90deg)] group-hover:[transform:rotateX(0deg)]"
+                />
+
+                <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] opacity-65 group-hover:opacity-100">
+                  <span>{pillar.index}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+
+                <div className="relative z-10 my-auto py-4">
+                  <div
+                    className="relative h-9 overflow-hidden text-2xl sm:text-[28px] uppercase leading-9 tracking-[-0.01em]"
+                    style={{ fontFamily: "var(--font-instrument-serif), serif" }}
+                  >
+                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+                      {pillar.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="block italic transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
+                    >
+                      {pillar.hoverLabel}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="relative z-10 font-mono text-[9px] uppercase tracking-[0.14em] opacity-65 group-hover:opacity-100">
+                  {pillar.detail}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
 // ============================================================================
-// SECTION 4: SectionAsymmetricServices (Diagonal Header + Offset 2-Col Grid)
+// SECTION 4: SectionAsymmetricServices (12-Column Architectural Bento Grid)
 // ============================================================================
 
 export function SectionAsymmetricServices() {
@@ -1523,19 +1649,20 @@ export function SectionAsymmetricServices() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const imgs = sectionRef.current?.querySelectorAll(".kova-service-img");
+        const imgs = sectionRef.current?.querySelectorAll(".wfs-cap-img");
         imgs?.forEach((img) => {
           gsap.fromTo(
             img,
-            { scale: 1.14 },
+            { scale: 1.15, yPercent: -4 },
             {
               scale: 1,
+              yPercent: 4,
               ease: "none",
               scrollTrigger: {
                 trigger: img,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 1.2,
+                scrub: 1.15,
               },
             }
           );
@@ -1545,109 +1672,96 @@ export function SectionAsymmetricServices() {
     { scope: sectionRef }
   );
 
-  const leftCards = SERVICES_DATA.filter((s) => s.column === "left");
-  const rightCards = SERVICES_DATA.filter((s) => s.column === "right");
-
   return (
-    <section id="kova-services" ref={sectionRef} className="w-full pt-12 pb-28 sm:pb-36">
+    <section id="wfs-capabilities" ref={sectionRef} className="w-full py-20 sm:py-28">
       <EditorialDiagonalHeading
-        topLeftTag="GENERATIVE"
-        headline="SERVICES"
-        bottomRightTag="SINCE 2025"
-        leftMeta="02 SERVICES"
-        subtitle="AI-GENERATED IMAGERY, PRODUCT VISUALS, VIDEO, AND CREATIVE CONTENT."
-        rightMeta="VISUALS"
+        indexTag="02 // CAPABILITIES"
+        headline="CRAFT & SYSTEMS"
+        accentNote="4 DISCIPLINES"
+        subtitle="CUSTOM SHADER ENGINEERING, KINETIC INTERFACES, AND SPATIAL DIGITAL ARCHIVES."
       />
 
-      <div className="mt-14 w-full grid grid-cols-1 md:grid-cols-2">
-        {/* Left Column */}
-        <div className="flex flex-col">
-          {leftCards.map((service) => (
-            <article
-              key={service.title}
-              className="group relative w-full aspect-[4/5] overflow-hidden bg-neutral-900"
-            >
-              <img
-                src={service.image}
-                alt={service.title}
-                className="kova-service-img w-full h-full object-cover will-change-transform"
-                loading="lazy"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
-              <span className="absolute top-6 left-6 text-[10px] uppercase tracking-[0.14em] text-[#FFFCFB]/80 font-medium">
-                {service.tag}
-              </span>
-              <div className="absolute inset-x-0 bottom-8 text-center px-6">
-                <h3
-                  className="text-3xl sm:text-4xl uppercase tracking-[-0.01em] text-[#FFFCFB] transition-transform duration-500 group-hover:-translate-y-1"
-                  style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-                >
-                  {service.title}
-                </h3>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="mt-14 max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {CAPABILITIES_DATA.map((item) => (
+          <article
+            key={item.title}
+            className={`group relative overflow-hidden bg-[#141413] text-[#F6F3EC] ${item.span}`}
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="wfs-cap-img w-full h-full object-cover will-change-transform transition-transform duration-700 ease-out"
+              loading="lazy"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent transition-opacity duration-500 group-hover:from-black/85" />
 
-        {/* Right Column (Asymmetric Vertical Offset) */}
-        <div className="flex flex-col md:mt-36">
-          {rightCards.map((service) => (
-            <article
-              key={service.title}
-              className="group relative w-full aspect-[4/5] overflow-hidden bg-neutral-900"
-            >
-              <img
-                src={service.image}
-                alt={service.title}
-                className="kova-service-img w-full h-full object-cover will-change-transform"
-                loading="lazy"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
-              <span className="absolute top-6 left-6 text-[10px] uppercase tracking-[0.14em] text-[#FFFCFB]/80 font-medium">
-                {service.tag}
+            {/* Top Technical Bar */}
+            <div className="absolute top-5 inset-x-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
+              <span className="rounded-full bg-black/45 backdrop-blur-md border border-white/15 px-3 py-1">
+                {item.index} // STUDIO
               </span>
-              <div className="absolute inset-x-0 bottom-8 text-center px-6">
-                <h3
-                  className="text-3xl sm:text-4xl uppercase tracking-[-0.01em] text-[#FFFCFB] transition-transform duration-500 group-hover:-translate-y-1"
-                  style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-                >
-                  {service.title}
-                </h3>
-              </div>
-            </article>
-          ))}
-        </div>
+              <span className="h-9 w-9 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 group-hover:bg-[#C84B24] group-hover:border-[#C84B24] group-hover:scale-105">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </div>
+
+            {/* Bottom Title & Hover Slide-Up Description */}
+            <div className="absolute inset-x-6 bottom-6 space-y-2">
+              <h3
+                className="italic uppercase text-3xl sm:text-4xl tracking-[-0.02em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1"
+                style={{ fontFamily: "var(--font-instrument-serif), serif" }}
+              >
+                {item.title}
+              </h3>
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#F6F3EC]/80 max-w-[44ch] translate-y-2 opacity-80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100">
+                {item.subtitle}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
 }
 
 // ============================================================================
-// SECTION 5: SectionStackedPortfolio (Partner Marquee + Sticky 100vh Deck)
+// SECTION 5: SectionStackedPortfolio (FIXED Crisp Sticky Stack — Zero Active Dimming!)
 // ============================================================================
 
 export function SectionStackedPortfolio() {
   const deckRef = useRef<HTMLDivElement>(null);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const slides = deckRef.current?.querySelectorAll(".kova-portfolio-slide");
-        slides?.forEach((slide, idx) => {
-          if (idx === slides.length - 1) return;
-          gsap.to(slide.querySelector(".kova-portfolio-inner"), {
-            scale: 0.94,
-            filter: "brightness(0.68)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: slide,
-              start: "top top",
-              end: "bottom top",
-              scrub: 1,
-            },
-          });
+        const slides = Array.from(
+          deckRef.current?.querySelectorAll(".wfs-exhibition-slide") ?? []
+        );
+        // CRITICAL FIX: Never darken or animate the CURRENT active slide.
+        // Only apply subtle scale & rounded-edge recession to `slides[idx]`
+        // when the *NEXT* slide (`slides[idx + 1]`) physically enters from the bottom!
+        slides.forEach((slide, idx) => {
+          const nextSlide = slides[idx + 1];
+          if (!nextSlide) return;
+          const inner = slide.querySelector(".wfs-exhibition-inner");
+          if (!inner) return;
+
+          gsap.fromTo(
+            inner,
+            { scale: 1, borderRadius: "0px" },
+            {
+              scale: 0.96,
+              borderRadius: "24px",
+              ease: "none",
+              scrollTrigger: {
+                trigger: nextSlide,
+                start: "top bottom",
+                end: "top top",
+                scrub: 1,
+              },
+            }
+          );
         });
       });
     },
@@ -1655,28 +1769,28 @@ export function SectionStackedPortfolio() {
   );
 
   return (
-    <section id="kova-portfolio" className="w-full pt-8 pb-16">
+    <section id="wfs-exhibitions" className="w-full pt-8 pb-16">
       {/* Edge-Faded Specimen Partner Marquee */}
-      <div className="max-w-3xl mx-auto px-6 mb-24 text-center">
-        <p className="text-[10px] uppercase tracking-[0.16em] opacity-55 mb-6 font-medium">
-          SELECTED SPECIMEN BRANDS &amp; STUDIOS
+      <div className="max-w-4xl mx-auto px-6 mb-20 text-center">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] opacity-55 mb-5">
+          SPECIMEN COLLABORATORS &amp; ARCHIVE PARTNERS
         </p>
         <div
           className="overflow-hidden"
           style={{
-            maskImage: "linear-gradient(to right, transparent, black 18%, black 82%, transparent)",
+            maskImage: "linear-gradient(to right, transparent, black 16%, black 84%, transparent)",
             WebkitMaskImage:
-              "linear-gradient(to right, transparent, black 18%, black 82%, transparent)",
+              "linear-gradient(to right, transparent, black 16%, black 84%, transparent)",
           }}
         >
-          <div className="flex items-center gap-12 w-max kova-hmarquee">
+          <div className="flex items-center gap-12 w-max wfs-hmarquee">
             {[...PARTNER_SPECIMENS, ...PARTNER_SPECIMENS, ...PARTNER_SPECIMENS].map(
               (partner, idx) => (
                 <div
                   key={`${partner.name}-${idx}`}
                   className="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-tight opacity-80 whitespace-nowrap"
                 >
-                  <span className="text-[#E9281F] text-lg">{partner.glyph}</span>
+                  <span className="text-[#C84B24] text-base">{partner.glyph}</span>
                   <span>{partner.name}</span>
                 </div>
               )
@@ -1685,214 +1799,222 @@ export function SectionStackedPortfolio() {
         </div>
       </div>
 
-      {/* Diagonal Section Header */}
       <EditorialDiagonalHeading
-        topLeftTag="FEATURED"
-        headline="PORTFOLIO"
-        bottomRightTag="COLLECTION"
-        leftMeta="03 PROJECTS"
-        subtitle="SELECTED AI VISUAL PROJECTS CREATED FOR MODERN BRANDS AND CAMPAIGNS."
-        rightMeta="CASE STUDIES"
-        className="mb-14"
+        indexTag="03 // EXHIBITIONS"
+        headline="SELECTED WORKS"
+        accentNote="ARCHIVE 2025–2026"
+        subtitle="FULL-BLEED INTERACTIVE CASE STUDIES WITH ZERO ACTIVE OVERLAY DIMMING."
+        className="mb-12"
       />
 
-      {/* Sticky 100vh Stacked Case Study Deck */}
+      {/* Sticky 100svh Exhibition Deck — Active slide stays 100% vibrant & luminous */}
       <div ref={deckRef} className="relative w-full">
-        {PORTFOLIO_SLIDES.map((project, idx) => {
-          const isHovered = hoveredIdx === idx;
-          return (
-            <div
-              key={project.title}
-              className="kova-portfolio-slide sticky top-0 h-[92svh] sm:h-[100svh] w-full overflow-hidden"
-              onMouseEnter={() => setHoveredIdx(idx)}
-              onMouseLeave={() => setHoveredIdx(null)}
-            >
-              <div className="kova-portfolio-inner relative w-full h-full bg-[#121212] text-[#FFFCFB] overflow-hidden will-change-transform">
+        {EXHIBITION_SLIDES.map((project, idx) => (
+          <div
+            key={project.title}
+            style={{ zIndex: idx + 1 }}
+            className="wfs-exhibition-slide sticky top-0 h-[92svh] sm:h-[100svh] w-full overflow-hidden"
+          >
+            <div className="wfs-exhibition-inner group relative w-full h-full bg-[#141413] text-[#F6F3EC] overflow-hidden will-change-transform shadow-2xl">
+              {/* Crisp 100% Vibrant Un-dimmed Exhibition Plate */}
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+
+              {/* Localized corner scrim ONLY behind bottom-left dossier text so 85% of photograph stays untouched */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+              />
+
+              {/* Top-Right Hover Specimen Inset Plate */}
+              <div className="hidden sm:block absolute top-24 right-8 lg:right-12 w-[156px] lg:w-[190px] aspect-[4/5] overflow-hidden border border-white/25 bg-black/30 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:scale-[1.04]">
                 <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-1000 ease-out"
-                  style={{ transform: isHovered ? "scale(1.04)" : "scale(1)" }}
+                  src={project.previewImage}
+                  alt={`${project.title} detail plate`}
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/25 to-black/65" />
+                <div className="absolute inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#F6F3EC]">
+                  DETAIL PLATE
+                </div>
+              </div>
 
-                {/* Centered Emblem + Title + Interactive 9:16 Vertical Reel Preview */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                  <div
-                    className={`mb-6 w-[160px] sm:w-[196px] aspect-[9/16] overflow-hidden border border-white/20 shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isHovered
-                        ? "opacity-100 scale-100 translate-y-0"
-                        : "opacity-85 scale-95 translate-y-2"
-                    }`}
-                  >
-                    <img
-                      src={project.reelImage}
-                      alt={`${project.title} reel frame`}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
+              {/* Bottom Editorial Dossier Bar */}
+              <div className="absolute inset-x-0 bottom-0 px-6 md:px-10 lg:px-14 pb-8 pt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="space-y-2 max-w-xl">
+                  <div className="flex items-center gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#F6F3EC]/85">
+                    <span className="text-[#E05A2B] font-semibold">{project.index}</span>
+                    <span>&bull;</span>
+                    <span>{project.discipline}</span>
                   </div>
-
-                  <span className="text-xl text-[#FFFCFB]/90 mb-1">{project.glyph}</span>
                   <h3
-                    className="text-3xl sm:text-5xl uppercase tracking-[-0.01em]"
+                    className="italic uppercase text-[clamp(2.4rem,5.8vw,5rem)] leading-[0.9] tracking-[-0.03em]"
                     style={{ fontFamily: "var(--font-instrument-serif), serif" }}
                   >
                     {project.title}
                   </h3>
+                  <p className="text-xs sm:text-sm text-[#F6F3EC]/85 max-w-[46ch]">
+                    {project.summary}
+                  </p>
                 </div>
 
-                {/* Bottom 3-Column Technical HUD Bar */}
-                <div className="absolute inset-x-0 bottom-0 px-6 md:px-10 py-6 grid grid-cols-3 items-center text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-medium">
+                <div className="flex items-center gap-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#F6F3EC]/85 shrink-0">
                   <div>
-                    <span className="opacity-55 mr-2">DATE</span>
-                    <span>{project.date}</span>
-                  </div>
-                  <div className="text-center">{project.discipline}</div>
-                  <div className="text-right">
-                    <span className="opacity-55 mr-2 hidden sm:inline">CLIENT</span>
+                    <span className="block opacity-55 text-[9px]">CLIENT</span>
                     <span>{project.client}</span>
                   </div>
+                  <div>
+                    <span className="block opacity-55 text-[9px]">YEAR</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <span className="h-11 w-11 rounded-full bg-[#F6F3EC] text-[#111110] group-hover:bg-[#C84B24] group-hover:text-[#F6F3EC] flex items-center justify-center transition-colors duration-300">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </div>
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </section>
   );
 }
 
 // ============================================================================
-// SECTION 6: SectionPinnedReviews (Sticky 3-Col Results | Portrait | Quote)
+// SECTION 6: SectionPinnedReviews (Hairline-Framed 3-Col Pinned Voices Ledger)
 // ============================================================================
 
 export function SectionPinnedReviews() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeReview, setActiveReview] = useState(0);
+  const [activeIdx, setActiveIdx] = useState(0);
 
   useGSAP(
     () => {
-      const cards = sectionRef.current?.querySelectorAll(".kova-review-visual");
+      const cards = sectionRef.current?.querySelectorAll(".wfs-voice-plate");
       cards?.forEach((card, idx) => {
         ScrollTrigger.create({
           trigger: card,
           start: "top 58%",
           end: "bottom 42%",
-          onEnter: () => setActiveReview(idx),
-          onEnterBack: () => setActiveReview(idx),
+          onEnter: () => setActiveIdx(idx),
+          onEnterBack: () => setActiveIdx(idx),
         });
       });
     },
     { scope: sectionRef }
   );
 
-  const current = REVIEWS_DATA[activeReview] ?? REVIEWS_DATA[0];
+  const current = VOICES_DATA[activeIdx] ?? VOICES_DATA[0];
 
   return (
-    <section id="kova-reviews" ref={sectionRef} className="w-full py-24 sm:py-32">
+    <section id="wfs-voices" ref={sectionRef} className="w-full py-24 sm:py-32">
       <EditorialDiagonalHeading
-        topLeftTag="REAL WORLD"
-        headline="REVIEWS"
-        bottomRightTag="FROM CLIENTS"
-        leftMeta="04 REVIEWS"
-        subtitle="TRUSTED BY BRANDS FOR EDITORIAL VISUALS AND CREATIVE QUALITY."
-        rightMeta="RESULTS"
-        className="mb-16"
+        indexTag="04 // VOICES"
+        headline="CLIENT IMPACT"
+        accentNote="MEASURED OUTCOMES"
+        subtitle="PARTNERSHIPS BUILT ON OPTICAL PRECISION, PERFORMANCE, AND LASTING CRAFT."
+        className="mb-14"
       />
 
-      <div className="max-w-[1380px] mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left Sticky Column: RESULTS */}
-        <div className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col items-center text-center py-6 lg:py-16">
-          <span className="text-[11px] uppercase tracking-[0.14em] opacity-65 font-medium mb-10">
-            RESULTS
-          </span>
-
-          <div
-            key={`res-${activeReview}`}
-            className="text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.02em] italic max-w-[15ch] transition-opacity duration-300"
-            style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-          >
-            <span className="text-[#E9281F] block">{current.resultHighlight}</span>
-            <span>{current.resultRest}</span>
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left Sticky Column: Outcome & Metric */}
+        <div className="lg:col-span-4 lg:sticky lg:top-28 border border-current/12 p-8 flex flex-col justify-between min-h-[420px]">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] opacity-60">
+            <span>MEASURED IMPACT</span>
+            <span>0{activeIdx + 1} / 0{VOICES_DATA.length}</span>
           </div>
 
-          <div className="mt-12">
+          <div className="my-8 space-y-4">
             <div
-              className="text-4xl sm:text-5xl text-[#E9281F] tracking-tight"
+              className="text-5xl sm:text-6xl text-[#C84B24] tracking-[-0.03em]"
               style={{ fontFamily: "var(--font-instrument-serif), serif" }}
             >
               {current.stat}
             </div>
-            <div className="mt-1 text-[10px] uppercase tracking-[0.14em] opacity-60 font-medium">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60">
               {current.statLabel}
-            </div>
+            </p>
+            <p
+              className="text-2xl sm:text-3xl italic leading-[1.15] tracking-[-0.02em] pt-2"
+              style={{ fontFamily: "var(--font-instrument-serif), serif" }}
+            >
+              <span className="text-[#C84B24]">{current.outcomeLead}</span>{" "}
+              <span>{current.outcomeRest}</span>
+            </p>
           </div>
 
-          {/* Interactive Step Dots (Works on mobile & click too) */}
-          <div className="mt-8 flex items-center gap-2">
-            {REVIEWS_DATA.map((item, idx) => (
+          <div className="flex items-center gap-2 pt-4 border-t border-current/10">
+            {VOICES_DATA.map((item, idx) => (
               <button
                 key={item.author}
                 type="button"
-                onClick={() => setActiveReview(idx)}
-                aria-label={`View review ${idx + 1}: ${item.author}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === activeReview ? "w-7 bg-[#E9281F]" : "w-2 bg-current opacity-25 hover:opacity-50"
+                onClick={() => setActiveIdx(idx)}
+                className={`px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  idx === activeIdx
+                    ? "bg-[#C84B24] text-[#F6F3EC]"
+                    : "border border-current/15 opacity-60 hover:opacity-100"
                 }`}
-              />
+              >
+                0{idx + 1}
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Center Scrolling Visual Column */}
+        {/* Center Scrolling Sculpture Plates */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          {REVIEWS_DATA.map((item, idx) => (
+          {VOICES_DATA.map((item, idx) => (
             <div
               key={item.author}
-              onClick={() => setActiveReview(idx)}
-              className={`kova-review-visual relative aspect-[4/5] w-full overflow-hidden bg-neutral-900 cursor-pointer transition-opacity duration-500 ${
-                idx === activeReview ? "opacity-100" : "opacity-65 hover:opacity-90"
+              onClick={() => setActiveIdx(idx)}
+              className={`wfs-voice-plate group relative aspect-[4/5] w-full overflow-hidden bg-neutral-900 cursor-pointer border-2 transition-all duration-500 ${
+                idx === activeIdx
+                  ? "border-[#C84B24] opacity-100"
+                  : "border-transparent opacity-70 hover:opacity-100"
               }`}
             >
               <img
                 src={item.visual}
-                alt={`${item.author} campaign visual`}
-                className="w-full h-full object-cover"
+                alt={`${item.author} studio artifact`}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 loading="lazy"
               />
             </div>
           ))}
         </div>
 
-        {/* Right Sticky Column: REVIEW */}
-        <div className="lg:col-span-4 lg:sticky lg:top-28 flex flex-col items-center text-center py-6 lg:py-16">
-          <span className="text-[11px] uppercase tracking-[0.14em] opacity-65 font-medium mb-10">
-            REVIEW
+        {/* Right Sticky Column: Quote & Real Photographic Avatar */}
+        <div className="lg:col-span-4 lg:sticky lg:top-28 border border-current/12 p-8 flex flex-col justify-between min-h-[420px]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60">
+            PARTNER NOTE
           </span>
 
           <blockquote
-            key={`rev-${activeReview}`}
-            className="text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] tracking-[-0.02em] italic max-w-[15ch]"
+            className="my-8 text-3xl sm:text-[36px] italic leading-[1.12] tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
-            <span className="text-[#E9281F] block">{current.quoteHighlight}</span>
-            <span>{current.quoteRest}</span>
+            &ldquo;<span className="text-[#C84B24]">{current.quoteLead}</span>{" "}
+            <span>{current.quoteRest}</span>&rdquo;
           </blockquote>
 
-          <div className="mt-12 flex flex-col items-center gap-2.5">
+          <div className="flex items-center gap-4 pt-5 border-t border-current/10">
             <img
               src={current.avatar}
               alt={current.author}
-              className="h-11 w-11 rounded-full object-cover grayscale border border-current/15"
+              className="h-12 w-12 rounded-full object-cover grayscale border border-current/20"
               loading="lazy"
             />
-            <div className="text-[11px] uppercase tracking-[0.12em] font-semibold">
-              {current.author}
-            </div>
-            <div className="text-[10px] uppercase tracking-[0.12em] opacity-55">
-              {current.role}
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold">
+                {current.author}
+              </div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] opacity-55">
+                {current.role}
+              </div>
             </div>
           </div>
         </div>
@@ -1902,7 +2024,7 @@ export function SectionPinnedReviews() {
 }
 
 // ============================================================================
-// SECTION 7: SectionShowreelExpansion (Signal Red Pinned WebGL2 Scale + SHOW|REEL)
+// SECTION 7: SectionShowreelExpansion (Burnt-Copper Pinned WebGL2 Scale + MOTION|ARCHIVE)
 // ============================================================================
 
 export function SectionShowreelExpansion({
@@ -1928,24 +2050,9 @@ export function SectionShowreelExpansion({
           },
         });
 
-        tl.fromTo(
-          mediaRef.current,
-          { scale: 0.42 },
-          { scale: 1, ease: "none" },
-          0
-        )
-          .fromTo(
-            leftWordRef.current,
-            { xPercent: -75 },
-            { xPercent: 0, ease: "none" },
-            0
-          )
-          .fromTo(
-            rightWordRef.current,
-            { xPercent: 75 },
-            { xPercent: 0, ease: "none" },
-            0
-          );
+        tl.fromTo(mediaRef.current, { scale: 0.42 }, { scale: 1, ease: "none" }, 0)
+          .fromTo(leftWordRef.current, { xPercent: -55 }, { xPercent: 0, ease: "none" }, 0)
+          .fromTo(rightWordRef.current, { xPercent: 55 }, { xPercent: 0, ease: "none" }, 0);
       });
     },
     { scope: wrapRef }
@@ -1954,49 +2061,47 @@ export function SectionShowreelExpansion({
   return (
     <section
       ref={wrapRef}
-      aria-label="Studio Showreel"
-      className="relative w-full h-[220svh] bg-[#E9281F] text-[#FFFCFB]"
+      aria-label="Motion Archive"
+      className="relative w-full h-[220svh] bg-[#C84B24] text-[#F6F3EC]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
-        {/* Expanding WebGL2 Chromatic Showreel Canvas */}
         <div
           ref={mediaRef}
           className="w-full h-full will-change-transform origin-center overflow-hidden shadow-2xl"
         >
           <WebGLChromaticLens
-            src="/art/kova/showreel-coupe.jpg"
-            alt="KOVA Studio 2026 Showreel"
+            src="/art/hero-07.webp"
+            alt="Wafastarz Studio optical crystal prism motion archive"
             mode={0}
             radius={chromaticRadius}
-            size={0.8}
-            mouseStrength={100}
+            size={0.85}
+            mouseStrength={110}
             mouseSize={1.0}
             definition={0.03}
             animate={false}
             className="w-full h-full"
           />
-          <div className="pointer-events-none absolute inset-0 bg-black/15" />
+          <div className="pointer-events-none absolute inset-0 bg-black/20" />
         </div>
 
-        {/* Split Typography Converging Into SHOWREEL */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6">
           <div
-            className="flex items-center justify-center italic uppercase text-[clamp(3.2rem,10.5vw,9.5rem)] leading-none tracking-[-0.04em] text-[#FFFCFB] drop-shadow-[0_6px_30px_rgba(0,0,0,0.28)]"
+            className="flex items-center justify-center gap-3 sm:gap-5 italic uppercase text-[clamp(2.6rem,8.8vw,8.2rem)] leading-none tracking-[-0.04em] text-[#F6F3EC] drop-shadow-[0_6px_30px_rgba(0,0,0,0.35)]"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
             <span ref={leftWordRef} className="inline-block will-change-transform">
-              SHOW
+              MOTION
             </span>
             <span ref={rightWordRef} className="inline-block will-change-transform">
-              REEL
+              ARCHIVE
             </span>
           </div>
         </div>
 
-        <span className="pointer-events-none absolute bottom-6 left-6 text-[10px] uppercase tracking-[0.14em] text-[#FFFCFB]/80 font-medium">
-          05 SHOWREEL // 2026
+        <span className="pointer-events-none absolute bottom-6 left-6 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F3EC]/85">
+          05 // OPTICAL REEL 2026
         </span>
-        <span className="pointer-events-none absolute bottom-6 right-6 text-[10px] uppercase tracking-[0.14em] text-[#FFFCFB]/80 font-medium">
+        <span className="pointer-events-none absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F3EC]/85">
           SCROLL TO EXPAND
         </span>
       </div>
@@ -2005,7 +2110,7 @@ export function SectionShowreelExpansion({
 }
 
 // ============================================================================
-// SECTION 8: SectionCreativeProcess (Scrubbed Statement + 4-Row Index Table)
+// SECTION 8: SectionCreativeProcess (Scrubbed Thesis + Interactive 4-Row Cadence)
 // ============================================================================
 
 export function SectionCreativeProcess() {
@@ -2015,20 +2120,20 @@ export function SectionCreativeProcess() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const rows = ref.current?.querySelectorAll(".kova-process-row");
+        const rows = ref.current?.querySelectorAll(".wfs-method-row");
         if (!rows?.length) return;
         gsap.fromTo(
           rows,
-          { opacity: 0.12, y: 24 },
+          { opacity: 0.14, y: 24 },
           {
             opacity: 1,
             y: 0,
             stagger: 0.12,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: ref.current?.querySelector(".kova-process-table"),
-              start: "top 82%",
-              end: "bottom 65%",
+              trigger: ref.current?.querySelector(".wfs-method-table"),
+              start: "top 84%",
+              end: "bottom 66%",
               scrub: 1,
             },
           }
@@ -2039,47 +2144,66 @@ export function SectionCreativeProcess() {
   );
 
   return (
-    <section id="kova-process" ref={ref} className="w-full py-28 sm:py-40">
-      <ScrubbedSerifStatement
-        eyebrow="CREATIVE PROCESS"
-        leadSentence="From brief to delivery."
-        revealSentence="A streamlined creative process built for momentum."
-        caption="WE MOVE FROM DISCOVERY TO DELIVERY THROUGH A FOCUSED GENERATIVE CREATIVE WORKFLOW."
-      />
+    <section id="wfs-method" ref={ref} className="w-full py-28 sm:py-36">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+        <ScrubbedSerifStatement
+          eyebrow="06 // STUDIO METHOD"
+          leadSentence="Architecture before pixels."
+          revealSentence="Every engagement follows a disciplined four-stage cadence from optical thesis to shipped code."
+          align="left"
+        />
 
-      <div className="kova-process-table mt-20 max-w-4xl mx-auto px-6">
-        {PROCESS_STEPS.map((step) => (
-          <div
-            key={step.title}
-            className="kova-process-row group py-6 border-b border-current/12 grid grid-cols-1 sm:grid-cols-12 items-baseline gap-2 sm:gap-4 transition-colors hover:border-[#E9281F]/50"
-          >
-            <h3
-              className="sm:col-span-3 text-2xl sm:text-[28px] uppercase text-[#E9281F] tracking-[-0.01em]"
-              style={{ fontFamily: "var(--font-instrument-serif), serif" }}
+        <div className="wfs-method-table mt-16 border-t border-current/15">
+          {METHOD_STEPS.map((step) => (
+            <div
+              key={step.title}
+              className="wfs-method-row group relative py-7 border-b border-current/12 grid grid-cols-1 md:grid-cols-12 items-baseline gap-3 md:gap-4 transition-colors duration-300 hover:border-[#C84B24]"
             >
-              {step.title}
-            </h3>
-            <span className="sm:col-span-3 text-[11px] uppercase tracking-[0.12em] opacity-55 font-medium">
-              {step.tag}
-            </span>
-            <p className="sm:col-span-6 sm:text-right text-[11px] sm:text-xs uppercase tracking-[0.08em] font-medium">
-              {step.summary}
-            </p>
-          </div>
-        ))}
+              {/* Animated hover left copper bar */}
+              <span
+                aria-hidden="true"
+                className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 h-0 w-[3px] bg-[#C84B24] transition-all duration-300 group-hover:h-8"
+              />
+
+              <div className="md:col-span-4 flex items-baseline gap-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-4">
+                <span className="font-mono text-[11px] opacity-45">{step.num}</span>
+                <h3
+                  className="italic text-2xl sm:text-3xl uppercase text-[#C84B24] tracking-[-0.01em]"
+                  style={{ fontFamily: "var(--font-instrument-serif), serif" }}
+                >
+                  {step.title}
+                </h3>
+              </div>
+
+              <span className="md:col-span-2 font-mono text-[10px] uppercase tracking-[0.16em] opacity-55">
+                {step.tag}
+              </span>
+
+              <p className="md:col-span-4 text-[11px] sm:text-xs uppercase tracking-[0.07em] font-medium opacity-85">
+                {step.summary}
+              </p>
+
+              <div className="md:col-span-2 md:text-right">
+                <span className="inline-block font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 border border-current/15 transition-colors duration-300 group-hover:border-[#C84B24] group-hover:bg-[#C84B24] group-hover:text-[#F6F3EC]">
+                  {step.deliverable}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
 // ============================================================================
-// SECTION 9: SectionImagineCurtain (Sticky Portrait + Red Curtain Wipe + Satellites)
+// SECTION 9: SectionImagineCurtain (Sticky Optical Wipe + Parallax Satellites)
 // ============================================================================
 
 export function SectionImagineCurtain() {
   const wrapRef = useRef<HTMLElement>(null);
-  const redWipeRef = useRef<HTMLDivElement>(null);
-  const secondPortraitRef = useRef<HTMLDivElement>(null);
+  const copperWipeRef = useRef<HTMLDivElement>(null);
+  const secondPlateRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -2094,27 +2218,25 @@ export function SectionImagineCurtain() {
           },
         });
 
-        // Signal vermilion curtain wipes upward across portrait, revealing second portrait underneath
         tl.fromTo(
-          redWipeRef.current,
+          copperWipeRef.current,
           { yPercent: 105 },
           { yPercent: -105, duration: 1, ease: "power2.inOut" },
           0.1
         ).fromTo(
-          secondPortraitRef.current,
+          secondPlateRef.current,
           { clipPath: "inset(100% 0% 0% 0%)" },
           { clipPath: "inset(0% 0% 0% 0%)", duration: 0.65, ease: "power2.inOut" },
           0.26
         );
 
-        // Floating satellite editorial thumbnails rise past at varied parallax speeds
-        const satellites = wrapRef.current?.querySelectorAll(".kova-satellite");
+        const satellites = wrapRef.current?.querySelectorAll(".wfs-satellite");
         satellites?.forEach((sat, idx) => {
           gsap.fromTo(
             sat,
-            { yPercent: 90 + idx * 35 },
+            { yPercent: 85 + idx * 30 },
             {
-              yPercent: -140 - idx * 25,
+              yPercent: -135 - idx * 20,
               ease: "none",
               scrollTrigger: {
                 trigger: wrapRef.current,
@@ -2131,67 +2253,64 @@ export function SectionImagineCurtain() {
   );
 
   return (
-    <section ref={wrapRef} className="relative w-full h-[210svh]">
+    <section ref={wrapRef} className="relative w-full h-[200svh]">
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col items-center justify-center px-6">
-        {/* Floating Satellite Parallax Thumbnails */}
+        {/* Floating Parallax Architectural Specimens */}
         <div
           aria-hidden="true"
           className="pointer-events-none hidden md:block absolute inset-0 max-w-6xl mx-auto"
         >
-          <div className="kova-satellite absolute left-[6%] top-[38%] w-28 lg:w-36 aspect-[4/5] overflow-hidden shadow-xl">
-            <img src="/art/henri/img7.jpg" alt="" className="w-full h-full object-cover" loading="lazy" />
+          <div className="wfs-satellite absolute left-[5%] top-[34%] w-28 lg:w-36 aspect-[4/5] overflow-hidden shadow-xl">
+            <img src="/art/hero-01.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
           </div>
-          <div className="kova-satellite absolute right-[8%] top-[24%] w-28 lg:w-36 aspect-[4/5] overflow-hidden shadow-xl">
-            <img src="/art/wonjyou/img-12.jpg" alt="" className="w-full h-full object-cover" loading="lazy" />
+          <div className="wfs-satellite absolute right-[6%] top-[22%] w-28 lg:w-36 aspect-[4/5] overflow-hidden shadow-xl">
+            <img src="/art/hero-05.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
           </div>
-          <div className="kova-satellite absolute left-[12%] top-[68%] w-24 lg:w-32 aspect-[4/5] overflow-hidden shadow-xl">
-            <img src="/art/sticky-cards/card_2.jpg" alt="" className="w-full h-full object-cover" loading="lazy" />
+          <div className="wfs-satellite absolute left-[11%] top-[68%] w-24 lg:w-32 aspect-[4/5] overflow-hidden shadow-xl">
+            <img src="/art/hero-03.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
           </div>
-          <div className="kova-satellite absolute right-[10%] top-[62%] w-24 lg:w-32 aspect-[4/5] overflow-hidden shadow-xl">
-            <img src="/art/henri/img9.jpg" alt="" className="w-full h-full object-cover" loading="lazy" />
+          <div className="wfs-satellite absolute right-[9%] top-[62%] w-24 lg:w-32 aspect-[4/5] overflow-hidden shadow-xl">
+            <img src="/art/hero-04.webp" alt="" className="w-full h-full object-cover" loading="lazy" />
           </div>
         </div>
 
-        {/* Center Portrait Frame with Signal Red Vertical Curtain Wipe */}
-        <div className="relative z-10 w-[210px] sm:w-[250px] lg:w-[285px] aspect-[4/5] overflow-hidden shadow-2xl bg-neutral-900">
+        {/* Center Monolith Frame with Burnt-Copper Vertical Curtain Wipe */}
+        <div className="relative z-10 w-[210px] sm:w-[250px] lg:w-[280px] aspect-[4/5] overflow-hidden shadow-2xl bg-neutral-900">
           <img
-            src="/art/kova/hero-portrait.jpg"
-            alt="Editorial portrait sequence frame one"
-            className="w-full h-full object-cover object-top"
+            src="/art/hero-02.webp"
+            alt="Fluted glass architectural study"
+            className="w-full h-full object-cover"
             loading="lazy"
           />
           <div
-            ref={secondPortraitRef}
+            ref={secondPlateRef}
             className="absolute inset-0"
             style={{ clipPath: "inset(100% 0% 0% 0%)" }}
           >
             <img
-              src="/art/kova/editorial-crimson.jpg"
-              alt="Editorial portrait sequence frame two"
+              src="/art/hero-08.webp"
+              alt="Anodized titanium spiral sculpture"
               className="w-full h-full object-cover"
               loading="lazy"
             />
           </div>
           <div
-            ref={redWipeRef}
+            ref={copperWipeRef}
             aria-hidden="true"
-            className="absolute inset-0 bg-[#E9281F] will-change-transform"
+            className="absolute inset-0 bg-[#C84B24] will-change-transform"
           />
         </div>
 
-        <p
-          className="relative z-10 mt-5 text-xs sm:text-sm uppercase tracking-[0.08em] text-[#E9281F]"
-          style={{ fontFamily: "var(--font-instrument-serif), serif" }}
-        >
-          KYOTO &bull; ZURICH &bull; NEW YORK
+        <p className="relative z-10 mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C84B24]">
+          JAKARTA &bull; TOKYO &bull; ZURICH
         </p>
 
         <h2
-          className="relative z-10 mt-2 italic uppercase text-center text-[clamp(2.8rem,7.2vw,6.2rem)] leading-[0.88] tracking-[-0.04em]"
+          className="relative z-10 mt-2 italic uppercase text-center text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.88] tracking-[-0.04em]"
           style={{ fontFamily: "var(--font-instrument-serif), serif" }}
         >
-          <span className="block">IMAGINE MORE</span>
-          <span className="block">WITH US</span>
+          <span className="block">BUILD WHAT</span>
+          <span className="block">ENDURES.</span>
         </h2>
       </div>
     </section>
@@ -2199,123 +2318,120 @@ export function SectionImagineCurtain() {
 }
 
 // ============================================================================
-// SECTION 10: SectionEditorialFilmstripFooter (5-Panel Strip + Minimalist Footer)
+// SECTION 10: SectionEditorialFilmstripFooter (5-Panel Strip + Wafastarz Footer)
 // ============================================================================
 
 export function SectionEditorialFilmstripFooter({
-  brandName = "KOVA STUDIO",
+  brandName = "WAFASTARZ STUDIO",
 }: {
   brandName?: string;
 }) {
   return (
-    <footer id="kova-contact" className="w-full pt-16 pb-10">
+    <footer id="wfs-contact" className="w-full pt-16 pb-10">
       <EditorialDiagonalHeading
-        topLeftTag="NEXT CHAPTER"
+        indexTag="07 // INQUIRE"
         headline={brandName}
-        bottomRightTag="SINCE 2025"
-        leftMeta="06 CONTACT"
-        subtitle="START YOUR NEXT PROJECT WITH OUR GENERATIVE CREATIVE STUDIO."
-        rightMeta="ANYTIME"
+        accentNote="OPEN FOR Q2–Q3"
+        subtitle="COMMISSION AN OPTICAL FLAGSHIP, DESIGN SYSTEM, OR INTERACTIVE LAUNCH."
         className="mb-12"
       />
 
-      {/* Full-Bleed 5-Column Editorial Photo Strip */}
+      {/* Full-Bleed 5-Panel Sculptural Gallery Strip with Hover Zoom & Label Reveal */}
       <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-        {FILMSTRIP_IMAGES.map((src, idx) => (
+        {GALLERY_STRIP.map((tile) => (
           <div
-            key={`${src}-${idx}`}
-            className="group relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden bg-neutral-900"
+            key={tile.caption}
+            className="group relative aspect-square sm:aspect-[5/4] overflow-hidden bg-[#141413]"
           >
             <img
-              src={src}
-              alt={`Studio archive strip ${idx + 1}`}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              src={tile.src}
+              alt={tile.caption}
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
               loading="lazy"
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 translate-y-2 transition-all duration-400 group-hover:opacity-100 group-hover:translate-y-0">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F3EC]">
+                {tile.caption}
+              </span>
+            </div>
           </div>
         ))}
       </div>
 
-      {/* 3-Column Minimalist Editorial Footer */}
-      <div className="w-full px-6 md:px-10 pt-14 pb-12 grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-center md:text-left">
-        {/* Left: Get In Touch */}
+      {/* 3-Column Architectural Footer */}
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 pt-14 pb-12 grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-center md:text-left">
         <div className="space-y-4">
           <h3
-            className="text-xl uppercase text-[#E9281F]"
+            className="italic text-xl uppercase text-[#C84B24]"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
-            GET IN TOUCH
+            COMMISSION A PROJECT
           </h3>
-          <div className="space-y-2 text-[11px] uppercase tracking-[0.1em] opacity-75 font-medium">
-            <p>AVAILABLE MON &ndash; FRI</p>
+          <div className="space-y-2 font-mono text-[11px] uppercase tracking-[0.12em] opacity-75">
+            <p>MONDAY &ndash; FRIDAY // GMT+7</p>
             <p>
               <a
-                href="mailto:hello@kova.studio"
-                className="inline-flex items-center gap-1 hover:text-[#E9281F] transition-colors"
+                href="mailto:hello@wafastarz.site"
+                className="inline-flex items-center gap-1 hover:text-[#C84B24] transition-colors"
               >
-                <span>HELLO@KOVA.STUDIO</span>
-                <ArrowUpRight className="h-3 w-3" />
+                <span>HELLO@WAFASTARZ.SITE</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </p>
-            <p>+41 44 580 2910</p>
+            <p>WAFASTARZ.SITE</p>
           </div>
         </div>
 
-        {/* Center: Navigation */}
         <div className="space-y-4 text-center">
           <h3
-            className="text-xl uppercase text-[#E9281F]"
+            className="italic text-xl uppercase text-[#C84B24]"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
-            NAVIGATION
+            DIRECTORY
           </h3>
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.1em] font-medium opacity-80"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] opacity-80"
           >
-            <a href="#kova-hero" className="hover:text-[#E9281F] transition-colors">
-              HOME
+            <a href="#wfs-hero" className="hover:text-[#C84B24] transition-colors">
+              INDEX
             </a>
-            <a href="#kova-services" className="hover:text-[#E9281F] transition-colors">
-              SERVICES
+            <a href="#wfs-capabilities" className="hover:text-[#C84B24] transition-colors">
+              CAPABILITIES
             </a>
-            <a href="#kova-portfolio" className="hover:text-[#E9281F] transition-colors">
-              PROJECTS
+            <a href="#wfs-exhibitions" className="hover:text-[#C84B24] transition-colors">
+              EXHIBITIONS
             </a>
-            <a href="#kova-reviews" className="hover:text-[#E9281F] transition-colors">
-              REVIEWS
+            <a href="#wfs-voices" className="hover:text-[#C84B24] transition-colors">
+              VOICES
             </a>
-            <a href="#kova-process" className="hover:text-[#E9281F] transition-colors">
-              PROCESS
+            <a href="#wfs-method" className="hover:text-[#C84B24] transition-colors">
+              METHOD
             </a>
           </nav>
         </div>
 
-        {/* Right: Studio Address */}
         <div className="space-y-4 md:text-right">
           <h3
-            className="text-xl uppercase text-[#E9281F]"
+            className="italic text-xl uppercase text-[#C84B24]"
             style={{ fontFamily: "var(--font-instrument-serif), serif" }}
           >
-            ABOUT US
+            PRACTICE
           </h3>
-          <div className="space-y-2 text-[11px] uppercase tracking-[0.1em] opacity-75 font-medium">
-            <p>TALSTRASSE 82, 8001 ZURICH</p>
-            <p>NAKA-GYO WARD, KYOTO</p>
-            <p>WORLDWIDE PRODUCTION</p>
+          <div className="space-y-2 font-mono text-[11px] uppercase tracking-[0.12em] opacity-75">
+            <p>SOUTH JAKARTA, INDONESIA</p>
+            <p>SHIBUYA WARD, TOKYO</p>
+            <p>WORLDWIDE COLLABORATIONS</p>
           </div>
         </div>
       </div>
 
-      {/* Bottom Legal Rule */}
-      <div className="w-full px-6 md:px-10 pt-6 border-t border-current/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] uppercase tracking-[0.12em] opacity-55 font-medium">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 pt-6 border-t border-current/12 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] opacity-55">
         <span>&copy; {new Date().getFullYear()} {brandName}</span>
-        <span>CRAFTED WITH WUI MOTION VAULT</span>
-        <div className="flex items-center gap-4">
-          <a href="#kova-hero" className="hover:opacity-100 transition-opacity">
-            BACK TO TOP
-          </a>
-        </div>
+        <span>ENGINEERED WITH WUI MOTION VAULT</span>
+        <a href="#wfs-hero" className="hover:opacity-100 transition-opacity">
+          RETURN TO TOP &uarr;
+        </a>
       </div>
     </footer>
   );
@@ -2326,10 +2442,10 @@ export function SectionEditorialFilmstripFooter({
 // ============================================================================
 
 export function TemplateGenerativeStudio({
-  brandName = "KOVA STUDIO",
+  brandName = "WAFASTARZ STUDIO",
   initialColorMode = "light",
   showPreloader = false,
-  shaderMouseStrength = 200,
+  shaderMouseStrength = 220,
   showreelChromaticRadius = 50,
   className = "",
 }: TemplateGenerativeStudioProps) {
@@ -2359,50 +2475,44 @@ export function TemplateGenerativeStudio({
   return (
     <div
       ref={rootRef}
-      data-kova-manual={manualToggle ? "true" : "false"}
-      className={`kova-template-root relative min-h-screen w-full transition-colors duration-500 selection:bg-[#E9281F] selection:text-[#FFFCFB] ${
-        isDark ? "bg-[#121212] text-[#FFFCFB]" : "bg-[#FFFCFB] text-[#121212]"
+      data-wfs-manual={manualToggle ? "true" : "false"}
+      className={`wfs-template-root relative min-h-screen w-full transition-colors duration-500 selection:bg-[#C84B24] selection:text-[#F6F3EC] ${
+        isDark ? "bg-[#0D0D0C] text-[#F6F3EC]" : "bg-[#F6F3EC] text-[#111110]"
       } ${className}`}
     >
       <style>{`
-        [data-wui-theme]:not([data-wui-theme="original"]) .kova-template-root[data-kova-manual="false"] {
+        [data-wui-theme]:not([data-wui-theme="original"]) .wfs-template-root[data-wfs-manual="false"] {
           background-color: var(--background);
           color: var(--foreground);
         }
-        @keyframes kova-vmarquee-up {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(0, -50%, 0); }
-        }
-        @keyframes kova-vmarquee-down {
-          0% { transform: translate3d(0, -50%, 0); }
-          100% { transform: translate3d(0, 0, 0); }
-        }
-        @keyframes kova-hmarquee {
+        @keyframes wfs-hmarquee {
           0% { transform: translate3d(0, 0, 0); }
           100% { transform: translate3d(-33.333%, 0, 0); }
         }
-        .kova-vmarquee-up {
-          animation: kova-vmarquee-up 34s linear infinite;
+        @keyframes wfs-hmarquee-half {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .wfs-hmarquee {
+          animation: wfs-hmarquee 24s linear infinite;
           will-change: transform;
         }
-        .kova-vmarquee-down {
-          animation: kova-vmarquee-down 38s linear infinite;
+        .wfs-hmarquee-slow {
+          animation: wfs-hmarquee-half 28s linear infinite;
           will-change: transform;
         }
-        .kova-hmarquee {
-          animation: kova-hmarquee 24s linear infinite;
-          will-change: transform;
+        .wfs-hmarquee-slow:hover {
+          animation-play-state: paused;
         }
         @media (prefers-reduced-motion: reduce) {
-          .kova-vmarquee-up,
-          .kova-vmarquee-down,
-          .kova-hmarquee {
+          .wfs-hmarquee,
+          .wfs-hmarquee-slow {
             animation: none;
           }
         }
       `}</style>
 
-      {showPreloader && <StudioPreloader phrase="HUMAN X AI" />}
+      {showPreloader && <StudioPreloader phrase={brandName} />}
 
       <FloatingPillNav
         brandName={brandName}

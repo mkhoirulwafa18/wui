@@ -268,8 +268,102 @@ export async function mirrorSite({
     await page.waitForTimeout(700);
   }
 
-  // PASS 3: INTERACTIVE POINTER SWEEP OR MANUAL HUD
-  onProgress({ stage: "pass_3", message: "Pass 3: Probing interactive canvas & micro-interactions..." });
+  // PASS 2B: MICRO-SCROLL HERO PARALLAX & STICKY STACK TELEMETRY
+  onProgress({ stage: "pass_2b", message: "Pass 2B: Measuring hero/section parallax speed ratios & sticky stack transforms..." });
+  const parallaxLayers = [];
+  const stickyStacks = [];
+  if (maxScroll > 300) {
+    try {
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await page.waitForTimeout(450);
+
+      // Snapshot top-of-page hero elements & sticky containers before micro-scroll
+      const snapAtScroll = async (scrollY) => {
+        await page.evaluate((pos) => {
+          window.scrollTo({ top: pos, behavior: "instant" });
+          if (window.lenis && typeof window.lenis.scrollTo === "function") {
+            window.lenis.scrollTo(pos, { immediate: true });
+          }
+        }, scrollY);
+        await page.waitForTimeout(320);
+        return await page.evaluate(() => {
+          const nodes = Array.from(
+            document.querySelectorAll("section, main > div, canvas, img, video, h1, h2, [style*='transform']")
+          ).slice(0, 140);
+          return nodes.map((el, idx) => {
+            const r = el.getBoundingClientRect();
+            const cs = getComputedStyle(el);
+            return {
+              idx,
+              tag: el.tagName.toLowerCase(),
+              cls: (typeof el.className === "string" ? el.className : "").slice(0, 60),
+              text: (el.innerText || el.getAttribute("alt") || "").trim().slice(0, 48),
+              top: Math.round(r.top),
+              w: Math.round(r.width),
+              h: Math.round(r.height),
+              position: cs.position,
+              transform: cs.transform,
+              opacity: cs.opacity,
+              filter: cs.filter,
+            };
+          });
+        });
+      };
+
+      const s0 = await snapAtScroll(0);
+      const s1 = await snapAtScroll(Math.min(400, maxScroll));
+      const actualDelta = Math.min(400, maxScroll);
+
+      for (let i = 0; i < Math.min(s0.length, s1.length); i++) {
+        const a = s0[i];
+        const b = s1[i];
+        if (a.w < 20 || a.h < 20) continue;
+        if (a.position === "sticky") {
+          stickyStacks.push({
+            tag: a.tag,
+            cls: a.cls,
+            text: a.text,
+            height: a.h,
+            transformAt0: a.transform,
+            transformAt400: b.transform,
+            filterAt0: a.filter,
+            filterAt400: b.filter,
+          });
+        }
+        const expectedTop = a.top - actualDelta;
+        const parallaxDrift = b.top - expectedTop;
+        const transformChanged = a.transform !== b.transform && b.transform !== "none";
+        if (Math.abs(parallaxDrift) >= 8 || transformChanged) {
+          const speedRatio = Number((1 - parallaxDrift / Math.max(1, actualDelta)).toFixed(2));
+          if (parallaxLayers.length < 24) {
+            parallaxLayers.push({
+              tag: a.tag,
+              cls: a.cls,
+              text: a.text,
+              size: `${a.w}x${a.h}`,
+              speedRatio,
+              parallaxDriftPx: Math.round(parallaxDrift),
+              transformBefore: a.transform,
+              transformAfter: b.transform,
+            });
+          }
+        }
+      }
+
+      // Reset to top for hover pass
+      await page.evaluate(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        if (window.lenis && typeof window.lenis.scrollTo === "function") {
+          window.lenis.scrollTo(0, { immediate: true });
+        }
+      });
+      await page.waitForTimeout(450);
+    } catch {}
+  }
+
+  // PASS 3: INTERACTIVE POINTER SWEEP & CARD/BUTTON HOVER DELTA AUDIT
+  onProgress({ stage: "pass_3", message: "Pass 3: Auditing card/component hover deltas & interactive canvas..." });
+  const hoverDeltas = [];
   if (isInteractive) {
     await page.evaluate(() => {
       if (document.getElementById("__wui_interactive_hud__")) return;
@@ -284,18 +378,80 @@ export async function mirrorSite({
     });
     await page.waitForFunction(() => window.__wui_finished === true, { timeout: 0 });
   } else {
-    const interactables = await page.$$("canvas, button, a, [data-hover], [role='button']");
-    for (const el of interactables.slice(0, 14)) {
+    // Move mouse away first to establish neutral baseline
+    await page.mouse.move(4, 4);
+    await page.waitForTimeout(150);
+
+    const probeTargets = await page.$$("canvas, article, a, button, [data-hover], [role='button'], [class*='card']");
+    const readHoverSnap = async (handle) =>
+      await handle.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        const childImg = el.querySelector("img, video");
+        const imgCs = childImg ? getComputedStyle(childImg) : null;
+        return {
+          tag: el.tagName.toLowerCase(),
+          text: (el.innerText || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 48),
+          cls: (typeof el.className === "string" ? el.className : "").slice(0, 60),
+          transform: cs.transform,
+          opacity: cs.opacity,
+          filter: cs.filter,
+          bg: cs.backgroundColor,
+          color: cs.color,
+          borderRadius: cs.borderRadius,
+          clipPath: cs.clipPath,
+          childImgTransform: imgCs ? imgCs.transform : null,
+          childImgFilter: imgCs ? imgCs.filter : null,
+          childImgOpacity: imgCs ? imgCs.opacity : null,
+        };
+      });
+
+    let probedCount = 0;
+    for (const el of probeTargets) {
+      if (probedCount >= 28) break;
       try {
+        await el.scrollIntoViewIfNeeded().catch(() => {});
         const box = await el.boundingBox();
-        if (box && box.width > 12 && box.height > 12) {
-          await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
-          await page.waitForTimeout(100);
+        if (!box || box.width < 18 || box.height < 18) continue;
+        probedCount++;
+
+        const before = await readHoverSnap(el);
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
+        await page.waitForTimeout(260);
+        const during = await readHoverSnap(el);
+
+        const diffs = {};
+        for (const key of [
+          "transform",
+          "opacity",
+          "filter",
+          "bg",
+          "color",
+          "borderRadius",
+          "clipPath",
+          "childImgTransform",
+          "childImgFilter",
+          "childImgOpacity",
+        ]) {
+          if (before[key] !== during[key]) {
+            diffs[key] = { from: before[key], to: during[key] };
+          }
+        }
+        if (Object.keys(diffs).length > 0 && hoverDeltas.length < 20) {
+          hoverDeltas.push({
+            tag: before.tag,
+            text: before.text,
+            cls: before.cls,
+            size: `${Math.round(box.width)}x${Math.round(box.height)}`,
+            diffs,
+          });
         }
       } catch {}
     }
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(phasesDir, "hover-probe.png") }).catch(() => {});
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(400);
   }
 
   // PASS 4: COLLECT TELEMETRY & HYDRATED DOM
@@ -307,6 +463,14 @@ export async function mirrorSite({
         : null
     )
     .catch(() => null);
+
+  if (runtimeTelemetry) {
+    runtimeTelemetry.interactionProbes = {
+      parallaxLayers,
+      stickyStacks: stickyStacks.slice(0, 16),
+      hoverDeltas,
+    };
+  }
 
   await browser.close();
 
