@@ -17,7 +17,7 @@ Never start coding a section with a generic layout or default typography. Every 
 2. **Typography Contrast Triangle**:
    - **Hero Display**: Expressive editorial serif (`font-serif italic`), geometric display sans, or brutalist heavy grotesque.
    - **Body / Subhead**: High-legibility neo-grotesque with fluid `clamp()` line-height (`text-balance`).
-   - **Technical HUD / Meta**: Monospace (`font-mono text-[10px]`) with uppercase tracking (`tracking-wider` / `tracking-widest`) and status reticles (`[01 // HERO]`, `+`, `•`).
+   - **Quiet Editorial Metadata**: Restrained, human-readable small uppercase captions or serif eyebrows. **STRICTLY FORBIDDEN (Anti-HUD-Slop Law)**: Never spam generic bracketed monospace HUD labels (`[ 00 // ... ]`, `01 // THESIS`, `02 // CAPABILITIES / 4 DISCIPLINES`, `// EDITION 2026`, `STUDIO METRIC`) across unrelated editorial blocks — real Awwwards editorial sites rely on clean typography and whitespace, not repetitive cyber-HUD prefixes.
 3. **Focal Asset Archetype**: Curated Lummi 3D spatial renders, brutalist architectural pavilion photography, or dynamic GLSL canvas meshes.
 4. **Motion Narrative**: What is the primary physical sensation?
    - Kinetic Typography (masked SplitText reveals with staggered upward momentum).
@@ -73,7 +73,7 @@ When reverse-engineering or converting vanilla HTML/Astro/Webflow/CodePen/Codrop
 ## Rule 4: Original Re-Architecture & Full Interaction Fidelity
 
 When building from any REA reference capture:
-1. **Re-Architect the Composition**: Extract the core interactive mechanic (e.g., WebGL2 cursor refraction lens, pinned typography convergence, scrubbed reveals, sticky stacks), then **redesign the hero and section layouts** so they never look like a slot-for-slot visual clone of the reference.
-2. **Fresh Visual World & Copy**: Never imitate the reference's photographic subjects, color pairings, or headline phrasing. Use ultra-sharp original art direction and 100% original wording across every section.
+1. **Intentional Editorial Composition (Zero AI-Slop Layouts)**: Keep the editorial drama and focal presence of the reference's core interactive mechanic (e.g., full-bleed WebGL2 canvas behind monumental display typography) rather than falling back to generic 2-column left-text / right-image AI landing-page templates. Make the artwork, color palette, typography pairing, and section rhythm genuinely original while preserving gallery-level visual impact.
+2. **Fresh Visual World, 4K/Ultra-Sharp Imagery & Original Copy**: Never imitate the reference's photographic subjects, color pairings, or headline phrasing. Every full-bleed or large hero/showcase image MUST have sufficient native pixel resolution (`>= 1600px` wide) so it never looks blurry or upscaled. Write 100% original human copy with zero repetitive `[ 00 // ... ]` HUD prefixes.
 3. **Audit & Preserve Hover + Parallax Micro-Interactions**: Always inspect `TRACK 4` of REA's `BUNDLE_ANALYSIS.md` (`parallaxLayers`, `stickyStacks`, `hoverDeltas`) and implement rich, purposeful card hover animations (image scale/tilt, corner metadata reveals, magnetic border/pill motion) and multi-depth scroll parallax across the hero and every section.
 4. **Crisp Sticky Stacking**: Never dim or darken the currently active sticky card (`brightness` filter or dark overlay while active). Keep the active slide 100% vibrant and trigger subtle recession (`scale`, `borderRadius`) ONLY on the covered slide as the *next* slide (`slides[idx + 1]`) enters from below.

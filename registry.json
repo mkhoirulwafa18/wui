@@ -962,10 +962,107 @@
       ]
     },
     {
+      "name": "image-chromatic-lens",
+      "type": "registry:ui",
+      "title": "WebGL2 Chromatic Refraction Lens",
+      "description": "Zero-dependency 2-pass WebGL2 optical refraction primitive with a 1x1 ping-pong cursor state FBO, 34-tap spectral rainbow prism aberration, and switchable Radial Prism, Uniform, and Curled Glass modes.",
+      "files": [
+        {
+          "path": "src/registry/resources/visual-effects/image-chromatic-lens.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-chromatic-lens.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-scrub-statement",
+      "type": "registry:ui",
+      "title": "Scroll-Scrubbed Serif Statement",
+      "description": "Accessible GSAP ScrollTrigger editorial serif statement that scrubs each word cleanly from subtle ghost opacity to full ink as the reader scrolls, preserving an unsplit screen-reader heading.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/resources/text-animations/text-scrub-statement.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-scrub-statement.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nav-floating-pill",
+      "type": "registry:block",
+      "title": "Floating Morphing Pill Navbar",
+      "description": "Fixed centered editorial pill header with a live light/dark polarity toggle, burnt-copper menu trigger, morphing rounded drawer, and dual-layer vertical roll-up navigation links.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/headers/nav-floating-pill.tsx",
+          "type": "registry:block",
+          "target": "components/sections/nav-floating-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-flip-pillars",
+      "type": "registry:block",
+      "title": "3D Fold-In Flip Pillar Cards",
+      "description": "Staggered editorial pillar showcase where hovering each split card triggers a 3D rotateX fold-in accent plane, secondary portrait crossfade, and vertical roll-up title swap with scroll parallax.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/about/section-flip-pillars.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-flip-pillars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-showreel-expansion",
+      "type": "registry:block",
+      "title": "Pinned Chromatic Showreel Expansion",
+      "description": "Full-viewport pinned GSAP ScrollTrigger sequence that scales a WebGL2 chromatic-aberration frame from 42% to 100vw while split italic serif typography glides inward to lock at dead center.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/cta/section-showreel-expansion.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-showreel-expansion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-curtain-wipe-cta",
+      "type": "registry:block",
+      "title": "Curtain Wipe Portrait Reveal CTA",
+      "description": "Sticky editorial portrait sequence that wipes a solid vertical curtain upward to transition between high-res plates while floating satellite frames rise past at staggered parallax speeds.",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/sections/cta/section-curtain-wipe-cta.tsx",
+          "type": "registry:block",
+          "target": "components/sections/section-curtain-wipe-cta.tsx"
+        }
+      ]
+    },
+    {
       "name": "template-generative-studio",
       "type": "registry:block",
       "title": "Wafastarz Studio — Spatial Optics & Motion Template",
-      "description": "Full-page spatial optics and kinetic design studio template engineered with a 2-pass WebGL2 34-tap spectral chromatic aberration & ping-pong cursor FBO lens (switchable Radial Prism / Curled Glass modes), asymmetric split-stage parallax hero, floating pill navbar with roll-up links & live light/dark polarity toggle, GSAP ScrollTrigger word-scrubbed thesis, 3D rotateX hover flip pillar cards, 12-column architectural capabilities bento, luminous sticky exhibition stack with zero active dimming, 3-column pinned impact ledger, burnt-copper motion archive expansion, copper curtain optical wipe, and 5-panel gallery footer.",
+      "description": "Full-page editorial creative studio template engineered with a full-bleed 3K WebGL2 chromatic refraction hero, floating pill navbar with roll-up links & polarity toggle, scrubbed serif statements, 3D rotateX hover flip pillar cards, offset portrait capabilities, luminous 16:9 sticky exhibition stack, 3-column pinned partner voices, pinned WebGL2 motion archive expansion, curtain wipe CTA, and 5-panel gallery footer.",
       "dependencies": [
         "lucide-react",
         "gsap",

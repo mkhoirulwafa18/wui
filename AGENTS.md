@@ -35,8 +35,9 @@ Whenever building or reversing a section from a reference capture:
 - **Stage 2 (`Original Structural & Art-Direction Re-Architecture`)**:
   When shipping any WUI Vault template, section, or primitive:
   * **KEEP 100% INTACT (CORE ENGINE & PHYSICS)**: The genuine WebGL2/Three.js shaders, cursor physics, GSAP timelines/ScrollTriggers, measured parallax depth ratios, and card/button hover micro-interactions.
-  * **MATERIALLY RE-ARCHITECT THE LAYOUT**: Never ship a slot-for-slot visual clone of the reference hero or sections. Redesign the layout composition, grid rhythm, and framing so the block feels unmistakably original while celebrating the core interactive mechanic.
-  * **DISTINCT CONCEPT, SHARP IMAGERY & 100% ORIGINAL COPY**: Never imitate the reference's photo subjects, color pairings, or wording. Invent a fresh brand identity, ultra-sharp art-directed visuals, and completely original copy in every section.
+  * **EDITORIAL COMPOSITION (NO AI-SLOP FALLBACKS)**: Never replace an iconic full-bleed editorial hero with a generic 2-column left-text / right-image AI landing-page split. Preserve the dramatic visual presence of the core mechanic while making the art direction, color system, imagery, and wording genuinely original.
+  * **ANTI-HUD-SLOP LAW**: Never spam bracketed monospace prefixes (`[ 00 // ... ]`, `01 // THESIS`, `02 // CAPABILITIES / 4 DISCIPLINES`, `// EDITION 2026`) across editorial blocks — use quiet serif eyebrows, clean human language, and generous whitespace.
+  * **NATIVE RESOLUTION SHARP IMAGERY**: Never stretch portrait (`1200×1500`) images into full-width `1920px` landscape banners. Match widescreen (`>= 1920px` wide) photography to full-bleed horizontal sections and portrait photography strictly to portrait cards.
   * **CRISP STICKY STACKING RULE**: Never darken or place a black overlay over the currently active sticky card. Trigger subtle recession ONLY on the covered card as the *next* slide physically enters from the bottom (`trigger: slides[idx + 1], start: "top bottom", end: "top top"`).
   * **AUTHENTIC CRAFT & PALETTE FREEDOM**: Keep bespoke signature aesthetics as `original` (`defaultTheme: "original"`) while also cleanly adapting to WUI's 5 curated palettes (`obsidian`, `alabaster`, `cream`, `stone`, `cobalt`).
 
