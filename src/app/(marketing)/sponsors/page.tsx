@@ -149,7 +149,7 @@ export default function SponsorsPage() {
                 Support &amp; Sponsorship Tiers
               </h2>
               <p className="text-sm text-[#A8A39A]">
-                Zero obligations. Pick a one-time coffee tip on Ko-fi or a monthly sponsor plan via Polar (with automatic business tax invoices).
+                Zero obligations. Pick a one-time coffee tip on Ko-fi or a monthly sponsor tier via GitHub Sponsors (0% fee on individual sponsors).
               </p>
             </div>
 

@@ -71,12 +71,12 @@ export const SITE_CONFIG = {
       summary:
         "Launch-stage sponsorship for dev tools, agencies, and startups reaching React & creative-dev engineers.",
       featured: true,
-      ctaLabel: "Sponsor via Polar",
-      href: polarUrl,
+      ctaLabel: "Sponsor on GitHub",
+      href: githubSponsorsUrl,
       benefits: [
         "Logo + dofollow link in the GitHub README",
         "Logo placement on /sponsors & the right rail of all 51+ Vault pages",
-        "Proper business tax invoice via Polar (Merchant of Record)",
+        "0% GitHub Sponsors fee + automatic billing receipts",
         "Early-bird rate locked in while WUI grows — cancel anytime",
       ],
     },
@@ -88,12 +88,12 @@ export const SITE_CONFIG = {
       summary:
         "Top-tier visibility across every WUI surface for teams investing early in the open-source ecosystem.",
       ctaLabel: "Claim Founding Slot",
-      href: polarUrl,
+      href: githubSponsorsUrl,
       benefits: [
         "Largest hero logo placement in README, homepage & all 51+ Vault pages",
         "Featured shoutout on launch & release posts",
         "Direct channel for custom component & shader requests",
-        "Founding rate locked in forever — proper MoR invoice via Polar",
+        "Founding rate locked in forever via GitHub Sponsors",
       ],
     },
   ] as SponsorTier[],

@@ -124,7 +124,7 @@ export function AccessTiers({ totalCount }: AccessTiersProps) {
                 </li>
                 <li className="flex items-center gap-3">
                   <Check className="h-4 w-4 text-[#E8664A] shrink-0" />
-                  <span>Early Studio ($49/mo) &amp; Founding ($149/mo) tiers via Polar</span>
+                  <span>Early Studio ($49/mo) &amp; Founding ($149/mo) via GitHub Sponsors</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Check className="h-4 w-4 text-[#E8664A] shrink-0" />

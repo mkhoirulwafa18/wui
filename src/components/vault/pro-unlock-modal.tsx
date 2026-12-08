@@ -49,14 +49,14 @@ export function ProUnlockModal() {
 
         <div className="space-y-2.5">
           <a
-            href={SITE_CONFIG.funding.polar}
+            href={SITE_CONFIG.funding.githubSponsors}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-medium transition-all bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 text-white hover:brightness-110 shadow-md shadow-orange-500/20"
           >
             <span className="flex items-center gap-2.5 font-semibold">
               <Sparkles className="h-4 w-4" />
-              <span>Studio / Founding Sponsor (Polar)</span>
+              <span>Studio / Founding Sponsor (GitHub Sponsors)</span>
             </span>
             <ArrowUpRight className="h-4 w-4" />
           </a>

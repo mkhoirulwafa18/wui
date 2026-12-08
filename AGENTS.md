@@ -80,7 +80,7 @@ Always build at the **lowest sufficient complexity level**:
   - Licensed under **MIT + Commons Clause** (see `LICENSE.md`): free for personal, startup, agency, and commercial client products; reselling WUI itself as a competing UI library or template pack is prohibited.
 - **CORE vs. FLAGSHIP METADATA (`tier: "free" | "pro"`)**:
   - The `tier` field in `src/registry/index.ts` is purely an editorial complexity badge (Core vs. Flagship WebGL/GSAP craft) and does **not** gate any code or CLI install.
-  - Sustainability is funded voluntarily via **Ko-fi** and **Polar** sponsorships on `/sponsors`.
+  - Sustainability is funded voluntarily via **GitHub Sponsors** and **Ko-fi** on `/sponsors`.
 
 ---
 
